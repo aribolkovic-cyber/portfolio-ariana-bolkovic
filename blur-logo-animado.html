@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blur · Logo animado</title>
+<style>
+  html,body{margin:0;height:100%;background:#f52aa8;overflow:hidden}
+  canvas{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Logo de Blur: las letras se ensanchan como un líquido, con un contorno de color y un degradado que las recorre"></canvas>
+<script>
+(() => {
+  // ---- Ajustes ----
+  const BG      = '#f52aa8';
+  const GRAD    = ['#EDE376', '#F4AF8B', '#F3809E', '#BFE8F5']; // amarillo, durazno, rosa, celeste
+  const LOOP    = 12;    // ciclo completo (ida y vuelta), en segundos
+  const STRETCH = 1.8;   // cuánto se ensancha la letra que recibe la ola
+  const SIGMA   = 0.17;  // ancho de la ola
+  const REST_W  = 0.72;  // ancho del logo en reposo (proporción del cuadro)
+  const RING    = 0.1;   // separación del contorno (proporción de la altura de las letras)
+  const STROKE  = 0.07;  // grosor del contorno
+  const SHUTTER = 0.045; // motion blur
+  const SAMPLES = 8;
+
+  const W0 = [215, 111, 135, 189], H0 = 233, TOTAL0 = 650;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const mk = () => document.createElement('canvas').getContext('2d');
+  const L = mk(), D = mk(), G = mk();   // letras, dilatación, degradado
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cw = 0, ch = 0, dpr = 1, unit = 1;
+
+  function load(n){
+    return new Promise((ok, fail) => {
+      const a = new Image();
+      a.onload = () => ok(a);
+      a.onerror = () => { const b = new Image(); b.onload = () => ok(b); b.onerror = fail; b.src = `blur-letra-${n}.png`; };
+      a.src = `assets/blur-letra-${n}.png`;
+    });
+  }
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const seg = (t, s, d) => clamp((t - s) / d, 0, 1);
+  const easeInOut = t => -(Math.cos(Math.PI * t) - 1) / 2; // suave y parejo
+  const wrap = t => ((t % LOOP) + LOOP) % LOOP;
+
+  // Centro de la ola: recorre la palabra de izquierda a derecha y vuelve, con pausas cortas
+  function waveCenter(t){
+    t = wrap(t);
+    const go = easeInOut(seg(t, 1.0, 4.6));
+    const back = easeInOut(seg(t, 7.0, 4.6));
+    return -0.25 + 1.5 * (go - back);
+  }
+
+  // Todas las letras comparten altura y línea de base; solo cambia el ancho
+  function layout(t){
+    const m = waveCenter(t);
+    const f = W0.map((_, i) => {
+      const c = (i + 0.5) / 4;
+      return 1 + (STRETCH - 1) * Math.exp(-(((c - m) / SIGMA) ** 2));
+    });
+    const raw = f.map((v, i) => v * W0[i]);
+    const rawSum = raw.reduce((a, b) => a + b, 0);
+    const inside = clamp(Math.min(m, 1 - m) * 4, 0, 1);       // la palabra respira un poco cuando la ola está adentro
+    const total = TOTAL0 * unit * (1 + 0.08 * inside);
+    const h = H0 * unit;
+    let x = (cw - total) / 2;
+    const y = (ch - h) / 2;
+    return raw.map(v => { const w = v / rawSum * total; const r = { x, y, w, h }; x += w; return r; });
+  }
+
+  function resize(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cw = Math.round(canvas.clientWidth * dpr);
+    ch = Math.round(canvas.clientHeight * dpr);
+    for (const c of [canvas, L.canvas, D.canvas, G.canvas]) { c.width = cw; c.height = ch; }
+    unit = cw * REST_W / (TOTAL0 * 1.08);
+  }
+
+  // Engorda una forma estampándola en círculo (dilatación)
+  function dilate(dst, src, r, box){
+    dst.globalCompositeOperation = 'source-over';
+    dst.clearRect(0, 0, cw, ch);
+    const steps = 24;
+    for (let k = 0; k < steps; k++) {
+      const a = k / steps * Math.PI * 2;
+      dst.drawImage(src.canvas, box.x, box.y, box.w, box.h, box.x + Math.cos(a) * r, box.y + Math.sin(a) * r, box.w, box.h);
+    }
+    dst.drawImage(src.canvas, box.x, box.y, box.w, box.h, box.x, box.y, box.w, box.h);
+  }
+
+  function gradientAt(c, rects, m){
+    const left = rects[0].x, right = rects[3].x + rects[3].w, span = right - left;
+    const cx = left + span * m, cy = rects[0].y + rects[0].h / 2, half = span * 0.55;
+    const g = c.createLinearGradient(cx - half, cy - half * 0.35, cx + half, cy + half * 0.35);
+    GRAD.forEach((col, i) => g.addColorStop(i / (GRAD.length - 1), col));
+    return g;
+  }
+
+  function draw(imgs, t){
+    const rects = layout(t);
+    const h = rects[0].h;
+    const m = waveCenter(t);
+
+    // 1) Letras con motion blur
+    L.globalCompositeOperation = 'source-over';
+    L.clearRect(0, 0, cw, ch);
+    L.globalCompositeOperation = 'lighter';
+    const n = reduce ? 1 : SAMPLES;
+    L.globalAlpha = 1 / n;
+    for (let k = 0; k < n; k++) {
+      layout(t - (n > 1 ? SHUTTER * k / (n - 1) : 0)).forEach((r, i) => L.drawImage(imgs[i], r.x, r.y, r.w, r.h));
+    }
+    L.globalAlpha = 1;
+    L.globalCompositeOperation = 'source-over';
+
+    const pad = h * (RING + STROKE) * 1.6;
+    const box = {
+      x: Math.max(0, Math.floor(rects[0].x - pad)), y: Math.max(0, Math.floor(rects[0].y - pad)),
+      w: 0, h: 0
+    };
+    box.w = Math.min(cw - box.x, Math.ceil(rects[3].x + rects[3].w + pad) - box.x);
+    box.h = Math.min(ch - box.y, Math.ceil(rects[0].y + h + pad) - box.y);
+
+    const grad = gradientAt(G, rects, reduce ? 0.5 : m);
+
+    // Velocidad de la ola → desenfoque extra
+    const speed = Math.abs(waveCenter(t) - waveCenter(t - 1 / 60)) * 60;
+    const soft = reduce ? 0 : Math.min(2.5, speed * 2.2) * dpr;
+
+    // 2) Fondo
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.filter = 'none';
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // 3) Contorno: forma dilatada (anillo exterior) con degradado, menos la forma dilatada más chica
+    dilate(D, L, h * (RING + STROKE), box);
+    G.globalCompositeOperation = 'source-over';
+    G.clearRect(0, 0, cw, ch);
+    G.drawImage(D.canvas, 0, 0);
+    G.globalCompositeOperation = 'source-in';
+    G.fillStyle = grad;
+    G.fillRect(box.x, box.y, box.w, box.h);
+    dilate(D, L, h * RING, box);
+    G.globalCompositeOperation = 'destination-out';
+    G.drawImage(D.canvas, 0, 0);
+    G.globalCompositeOperation = 'source-over';
+
+    ctx.filter = `blur(${(1.2 * dpr + soft).toFixed(2)}px)`;
+    ctx.drawImage(G.canvas, 0, 0);
+    // halo difuso del contorno
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = 0.45;
+    ctx.filter = `blur(${(12 * dpr).toFixed(1)}px)`;
+    ctx.drawImage(G.canvas, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+
+    // 4) Letras, con el degradado que pasa por la letra que se estira
+    G.clearRect(0, 0, cw, ch);
+    G.drawImage(L.canvas, 0, 0);
+    G.globalCompositeOperation = 'source-in';
+    const left = rects[0].x, span = rects[3].x + rects[3].w - left;
+    const cx = left + span * m, bw = span * 0.3;
+    const sweep = G.createLinearGradient(cx - bw, 0, cx + bw, 0);
+    sweep.addColorStop(0, 'rgba(255,255,255,0)');
+    sweep.addColorStop(0.35, 'rgba(237,227,118,.9)');
+    sweep.addColorStop(0.65, 'rgba(244,175,139,.9)');
+    sweep.addColorStop(1, 'rgba(243,128,158,0)');
+    G.fillStyle = sweep;
+    G.fillRect(box.x, box.y, box.w, box.h);
+    G.globalCompositeOperation = 'source-over';
+
+    ctx.filter = soft > 0.2 ? `blur(${soft.toFixed(2)}px)` : 'none';
+    ctx.drawImage(L.canvas, 0, 0);
+    if (!reduce) ctx.drawImage(G.canvas, 0, 0);
+    ctx.filter = 'none';
+  }
+
+  Promise.all([1, 2, 3, 4].map(load)).then(imgs => {
+    resize();
+    addEventListener('resize', () => { resize(); if (reduce) draw(imgs, 0); });
+    if (reduce) { draw(imgs, 0); return; }
+    const t0 = performance.now();
+    const loop = now => { draw(imgs, (now - t0) / 1000); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
