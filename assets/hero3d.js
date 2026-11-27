@@ -55,8 +55,8 @@ async function init() {
     const side = new THREE.MeshPhysicalMaterial({ color: 0xe6e6ec, metalness: 1, roughness: 0.16, clearcoat: 1, envMapIntensity: 1.4, transparent: true });
     return [cap, side];
   }
-  const faceGeo = geometry(faceJ, 70, 9);     // grosor en px de la imagen original (luego escalado)
-  const logoGeo = geometry(logoJ, 55, 7);
+  const faceGeo = geometry(faceJ, 34, 6);     // grosor en px de la imagen original (luego escalado)
+  const logoGeo = geometry(logoJ, 40, 6);
   const faceMats = materials(faceTex, faceJ);
   const logoMats = materials(logoTex, logoJ);
 
@@ -126,5 +126,7 @@ async function init() {
   new MutationObserver(() => { if (off()) still(); else if (!req) req = requestAnimationFrame(loop); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !req && !off()) req = requestAnimationFrame(loop); }).observe(box);
   box.classList.add('is-3d');
+  const q = new URLSearchParams(location.search).get('t');
+  if (q !== null) { window.__h3dSeek(parseFloat(q)); return; }
   play();
 }
