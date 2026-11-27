@@ -1,5 +1,9 @@
 /* VOLARÉ: página de identidad visual */
 (function(){
+document.querySelectorAll('.vl-cmi').forEach(function(box){var ps=[].slice.call(box.querySelectorAll('.vl-post')),bs=[].slice.call(box.querySelectorAll('.vl-cmi-bars b')),k=0,vis=false;
+  function show(){ps.forEach(function(p,j){p.classList.toggle('on',j===k)});bs.forEach(function(b,j){b.className=j<k?'done':(j===k?'run':'')})}
+  show();new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(box);
+  setInterval(function(){if(!vis)return;k=(k+1)%ps.length;show()},2800)});
 var view=document.getElementById('volare');if(!view)return;
 var root=document.documentElement;
 function off(){return matchMedia('(prefers-reduced-motion: reduce)').matches||root.classList.contains('motion-off')}
