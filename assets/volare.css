@@ -2,7 +2,7 @@
 html[data-view="volare"] main>[data-view]:not([data-view="volare"]){display:none!important}
 html:not([data-view="volare"]) .vl-view{display:none!important}
 .vl-view{--vf:#DE378C;--vl:#B7CD20;--va:#175593;--vr:#E52F12;--vy:#FCCD0A;--ink:#0d0c16;--cream:#f4eee3;
-  background:var(--ink);color:#f3f1f7;font-family:'Montserrat','League Spartan',Arial,sans-serif;overflow:hidden;position:relative}
+  background:var(--ink);color:#f3f1f7;font-family:'Montserrat','League Spartan',Arial,sans-serif;overflow-x:clip;position:relative}
 .vl-view h3,.vl-view h4,.vl-view h5{font-family:'League Spartan',Arial,sans-serif;letter-spacing:-.02em}
 .vl-view img{max-width:100%;display:block}
 .vl-view button{font:inherit;color:inherit}
@@ -336,3 +336,23 @@ html:not([data-view="volare"]) .vl-view{display:none!important}
 @keyframes vlCmiBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .cmi-grid .cmi-vl{grid-column:1/-1;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
 @media(max-width:900px){.cmi-grid .cmi-vl{grid-template-columns:1fr}.vl-cmi{aspect-ratio:4/5!important}}
+/* ---------- Papelería: recorrido horizontal al bajar ---------- */
+.vl-hs{background:var(--cream);color:var(--ink);position:relative}
+.vl-hs-wrap{position:relative}
+.vl-hs-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.vl-hs-track{display:flex;align-items:center;gap:clamp(28px,4vw,64px);padding:0 clamp(18px,6vw,90px);width:max-content;will-change:transform}
+.vl-hs-intro{flex:none;width:min(440px,78vw)}
+.vl-hs-intro h3{font:900 clamp(40px,5.6vw,86px)/.92 'League Spartan',Arial,sans-serif;letter-spacing:-.04em;margin:.15em 0 .3em}
+.vl-hs-intro p{color:#4a4757;line-height:1.6;margin:0}
+.vl-hs .vl-tag{color:var(--vf)}
+.vl-hs-hint{display:inline-block;margin-top:22px;font:900 54px/1 'League Spartan',Arial,sans-serif;color:var(--vf);animation:vlHint 1.4s ease-in-out infinite}
+@keyframes vlHint{50%{transform:translateX(14px)}}
+.vl-hs-item{flex:none;margin:0;display:flex;flex-direction:column;gap:12px;transition:transform .25s linear}
+.vl-hs-item .vl-zoom{background:none;border-radius:14px;overflow:visible;flex:none;width:auto}
+.vl-hs-item img{height:min(64svh,620px);width:auto;max-width:82vw;object-fit:contain;border-radius:14px;box-shadow:0 30px 60px -28px rgba(20,16,30,.55);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.vl-hs-item:hover img{transform:translateY(-8px) scale(1.02)}
+.vl-hs-item figcaption{display:flex;gap:10px;align-items:baseline;font-size:14px;color:#4a4757}
+.vl-hs-item figcaption b{font:900 22px/1 'League Spartan',Arial,sans-serif;color:var(--vf)}
+.vl-hs-bar{position:absolute;left:clamp(18px,6vw,90px);right:clamp(18px,6vw,90px);bottom:28px;height:3px;background:rgba(20,16,30,.12);border-radius:3px;overflow:hidden}
+.vl-hs-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--vf),var(--vy));transform-origin:left;transform:scaleX(0)}
+@media(max-width:700px){.vl-hs-item img{height:46svh}}

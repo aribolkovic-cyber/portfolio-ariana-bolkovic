@@ -14,6 +14,16 @@ function goVolare(){var d=document.getElementById('project-dialog');try{if(d&&d.
 if(typeof openPortfolio==='function'&&typeof PORTFOLIO_PROJECTS!=='undefined'){var _op=openPortfolio;
   openPortfolio=function(i){var p=PORTFOLIO_PROJECTS[i];if(p&&p.slug==='branding-volare-1'){goVolare();return}return _op.apply(this,arguments)}}
 
+
+/* papelería: el scroll vertical mueve las piezas en horizontal */
+view.querySelectorAll('.vl-hs-wrap').forEach(function(wrap){var sticky=wrap.querySelector('.vl-hs-sticky'),track=wrap.querySelector('.vl-hs-track'),bar=wrap.querySelector('.vl-hs-bar i'),items=[].slice.call(track.querySelectorAll('.vl-hs-item')),dist=0,tick=false;
+  function size(){dist=Math.max(0,track.scrollWidth-sticky.clientWidth);wrap.style.height=(dist+innerHeight)+'px';update()}
+  function update(){tick=false;var r=wrap.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));
+    track.style.transform='translate3d('+(-p*dist)+'px,0,0)';bar.style.transform='scaleX('+p+')';
+    if(off())return;var cx=innerWidth/2;items.forEach(function(it){var b=it.getBoundingClientRect(),d=(b.left+b.width/2-cx)/innerWidth;it.style.transform='rotate('+(d*-5).toFixed(2)+'deg) translateY('+(Math.abs(d)*40).toFixed(1)+'px)'})}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',size);
+  track.querySelectorAll('img').forEach(function(im){im.loading='eager';im.addEventListener('load',size)});size();setTimeout(size,800)});
+
 /* aparición al hacer scroll */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vl-in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
 view.querySelectorAll('.vl-panel,.vl-bento .vl-fig').forEach(function(el,i){el.style.transitionDelay=(el.classList.contains('vl-fig')?(i%4)*70:0)+'ms';io.observe(el)});
