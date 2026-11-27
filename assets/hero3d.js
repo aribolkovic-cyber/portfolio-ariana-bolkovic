@@ -77,16 +77,23 @@ async function init() {
   const lerp = (a, b, t) => a + (b - a) * t;
   const setOpacity = (mesh, o) => { mesh.visible = o > 0.003; mesh.material.forEach(m => { m.opacity = o; }); };
 
+  // el lienzo cubre toda la portada; el logo se encuadra en la caja .h3x
+  const hero = box.closest('section') || box.parentElement;
+  canvas.classList.add('h3x-canvas'); hero.prepend(canvas);
   let W = 0, H = 0, mobile = false;
   function resize() {
-    W = box.clientWidth; H = box.clientHeight; mobile = W < 700;
+    const hr = hero.getBoundingClientRect(), br = box.getBoundingClientRect();
+    W = Math.max(1, hr.width); H = Math.max(1, hr.height); mobile = br.width < 700;
     renderer.setSize(W, H, false); camera.aspect = W / H;
-    // el logo ocupa ~84% del ancho (o lo que permita la altura)
-    const fit = Math.max(10 / 0.84 / camera.aspect, LOGO_H / 0.62);
-    camera.position.set(0, 0, fit / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))));
+    // el logo ocupa ~84% del ancho de la caja (o lo que permita la altura)
+    const fit = Math.max(10 / 0.84 / (br.width / br.height), LOGO_H / 0.62);
+    const upp = fit / br.height;
+    const ox = br.left + br.width / 2 - (hr.left + W / 2), oy = br.top + br.height / 2 - (hr.top + H / 2);
+    camera.position.set(-ox * upp, oy * upp, H * upp / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))));
     camera.updateProjectionMatrix();
   }
   resize(); addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(hero);
 
   let px = 0, py = 0, tx = 0, ty = 0;
   box.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = box.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
