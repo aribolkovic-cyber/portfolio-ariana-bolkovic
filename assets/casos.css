@@ -1,0 +1,23 @@
+/* Casos: bloques numerados con la paleta de cada proyecto */
+.cp{position:relative}
+.cp-panel{background:var(--bg);color:var(--fg);min-height:100svh;display:flex;align-items:center;padding:clamp(56px,8vw,110px) clamp(18px,6vw,90px);position:relative;overflow:hidden}
+@media (min-width:900px) and (min-height:640px){.cp-sticky .cp-panel{position:sticky;top:0}}
+.cp-in{display:grid;grid-template-columns:minmax(150px,1fr) 2.2fr;gap:clamp(22px,5vw,80px);max-width:1280px;width:100%;margin:0 auto;align-items:start}
+.cp-num span{display:block;font:900 clamp(90px,14vw,220px)/.8 'League Spartan',Arial,sans-serif;letter-spacing:-.06em;color:var(--ac)}
+.cp-num b{display:block;font:800 14px/1.2 'League Spartan',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-top:18px}
+.cp-txt p{margin:0;font:500 clamp(18px,1.7vw,25px)/1.55 'League Spartan',Arial,sans-serif;max-width:820px;letter-spacing:-.005em}
+.cp-txt p.big{font:800 clamp(30px,4.2vw,64px)/1.03 'League Spartan',Arial,sans-serif;letter-spacing:-.03em}
+.cp-insight .cp-txt p{font-size:clamp(34px,5vw,80px)}
+.cp-panel .cp-in{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.cp-panel.cp-on .cp-in{opacity:1;transform:none}
+.motion-off .cp-panel .cp-in{opacity:1;transform:none}
+@media(max-width:899px){.cp-panel{min-height:auto}.cp-in{grid-template-columns:1fr}}
+.cp-motto{background:var(--bg);color:var(--fg);overflow:hidden;padding:14px 0}
+.cp-motto-track{display:flex;gap:22px;align-items:center;width:max-content;animation:cpMarq 30s linear infinite;font:800 clamp(22px,3vw,40px)/1 'League Spartan',Arial,sans-serif;white-space:nowrap}
+@keyframes cpMarq{to{transform:translateX(-50%)}}
+/* en el diálogo del proyecto */
+.cp-dialog{margin:24px calc(-1 * var(--pd-pad,0px)) 30px}
+.cp-dialog .cp-panel{min-height:78vh}
+/* BioFeria: a todo el ancho */
+.bfx .cp{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-bottom:60px}
+@media (prefers-reduced-motion:reduce){.cp-motto-track{animation:none}}
