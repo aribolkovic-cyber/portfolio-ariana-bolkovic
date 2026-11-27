@@ -1,0 +1,324 @@
+/* ================= VOLARÉ · identidad visual ================= */
+html[data-view="volare"] main>[data-view]:not([data-view="volare"]){display:none!important}
+html:not([data-view="volare"]) .vl-view{display:none!important}
+.vl-view{--vf:#DE378C;--vl:#B7CD20;--va:#175593;--vr:#E52F12;--vy:#FCCD0A;--ink:#0d0c16;--cream:#f4eee3;
+  background:var(--ink);color:#f3f1f7;font-family:'Montserrat','League Spartan',Arial,sans-serif;overflow:hidden;position:relative}
+.vl-view h3,.vl-view h4,.vl-view h5{font-family:'League Spartan',Arial,sans-serif;letter-spacing:-.02em}
+.vl-view img{max-width:100%;display:block}
+.vl-view button{font:inherit;color:inherit}
+.vl-sec{padding:clamp(70px,10vw,140px) clamp(18px,5vw,72px);position:relative}
+.vl-head{max-width:820px;margin:0 0 clamp(32px,5vw,60px)}
+.vl-head h3{font-size:clamp(34px,5.4vw,78px);line-height:.95;margin:.1em 0 .35em;font-weight:800}
+.vl-head p{font-size:clamp(15px,1.25vw,18px);line-height:1.65;color:#c9c6d6;margin:0}
+.vl-tag{font:700 12px/1 'League Spartan',Arial,sans-serif;letter-spacing:.22em;color:var(--vl);margin:0}
+.vl-view h4{font-size:clamp(22px,2.2vw,30px);margin:0 0 .5em;font-weight:800}
+
+/* ---------- hero ---------- */
+.vl-hero{position:relative;overflow:hidden;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 5vw 90px;isolation:isolate}
+.vl-hero-bg{position:absolute;inset:-8%;z-index:-2;background:url(vl-acid-1.webp) center/cover;filter:saturate(1.25);animation:vlDrift 26s ease-in-out infinite alternate}
+.vl-hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,12,22,.25),rgba(13,12,22,.8) 75%)}
+@keyframes vlDrift{0%{transform:scale(1) rotate(0deg);filter:saturate(1.2) hue-rotate(0deg)}100%{transform:scale(1.18) rotate(4deg);filter:saturate(1.35) hue-rotate(-18deg)}}
+.vl-grain{position:absolute;inset:-50%;z-index:-1;opacity:.22;pointer-events:none;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:vlGrain .9s steps(4) infinite}
+@keyframes vlGrain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(0,0)}}
+.vl-hero-in{max-width:1100px;width:100%}
+.vl-eyebrow{font:700 12px/1 'League Spartan',Arial,sans-serif;letter-spacing:.3em;color:#fff;margin:0 0 12px}
+.vl-hero-logo{margin:0 auto;width:min(1100px,96%);line-height:0}
+.vl-hero-logo video{width:100%;height:auto;mix-blend-mode:screen}
+.vl-hero-claim{font:800 clamp(26px,4vw,58px)/1.02 'League Spartan',Arial,sans-serif;letter-spacing:-.03em;margin:-.2em 0 26px;color:#fff}
+.vl-hero-claim em{font-style:normal;color:var(--vl);display:inline-block;animation:vlFloat 3.2s ease-in-out infinite}
+@keyframes vlFloat{50%{transform:translateY(-.12em) rotate(-2deg)}}
+.vl-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0;margin:0}
+.vl-chips li{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 14px;font-size:13px;backdrop-filter:blur(6px);background:rgba(13,12,22,.35)}
+.vl-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:700 11px/1 'League Spartan',Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-decoration:none;padding-bottom:34px}
+.vl-scroll::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:26px;background:var(--vl);animation:vlCue 1.6s ease-in-out infinite}
+@keyframes vlCue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- cinta ---------- */
+.vl-band{background:var(--vf);color:var(--ink);overflow:hidden;padding:16px 0;transform:rotate(-1.6deg) scale(1.04);margin:-14px 0 0;position:relative;z-index:2}
+.vl-band-track{display:flex;align-items:center;gap:28px;width:max-content;animation:vlMarq 28s linear infinite}
+.vl-band span{font:900 clamp(26px,3.4vw,48px)/1 'League Spartan',Arial,sans-serif;letter-spacing:-.02em}
+.vl-band i.vl-mask{width:56px;height:36px;--col:var(--vl);flex:none}
+@keyframes vlMarq{to{transform:translateX(-50%)}}
+
+.vl-mask{display:block;background:var(--col,#fff);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
+/* ---------- video ---------- */
+.vl-video{text-align:center}.vl-video .vl-head{margin-inline:auto}
+.vl-video-frame{max-width:1100px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px -20px rgba(222,55,140,.55)}
+.vl-video-frame video{width:100%;display:block;background:#000}
+
+/* ---------- el caso: paneles que se apilan ---------- */
+.vl-story{position:relative}
+.vl-panel{min-height:100svh;display:flex;align-items:center;padding:clamp(60px,8vw,110px) clamp(18px,6vw,90px);position:relative;overflow:hidden;color:#fff}
+@media (min-width:900px) and (min-height:640px){.vl-panel{position:sticky;top:0}}
+.vl-panel-in{display:grid;grid-template-columns:minmax(160px,1fr) 2.2fr;gap:clamp(24px,5vw,80px);max-width:1280px;width:100%;margin:0 auto;align-items:start;position:relative;z-index:1}
+.vl-num span{display:block;font:900 clamp(90px,15vw,230px)/.8 'League Spartan',Arial,sans-serif;letter-spacing:-.06em}
+.vl-num b{display:block;font:800 14px/1 'League Spartan',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-top:18px}
+.vl-panel h3{font-size:clamp(34px,5vw,76px);line-height:.98;margin:0 0 .45em;font-weight:900}
+.vl-panel p{font-size:clamp(16px,1.45vw,21px);line-height:1.6;margin:0 0 1em;max-width:760px}
+.p-fucsia{background:var(--vf)}
+.p-fucsia .vl-num span{color:var(--ink)}
+.p-lima{background:var(--vl);color:var(--ink)}
+.p-lima .vl-num span{color:var(--vf)}
+.p-azul{background:var(--va)}
+.p-azul .vl-num span{color:var(--vl)}
+.p-trama{background:#0d0c16}
+.p-trama::before{content:"";position:absolute;inset:-20%;background:var(--vf);opacity:.42;-webkit-mask:url(vl-m-ondas-interferencia.png) 0 0/520px auto repeat;mask:url(vl-m-ondas-interferencia.png) 0 0/520px auto repeat;animation:vlTrama 40s linear infinite}
+.p-trama .vl-num span{color:var(--vf)}
+.p-trama h3{font-size:clamp(40px,6.4vw,104px);color:#fff;text-shadow:0 4px 40px #000}
+.p-trama p{text-shadow:0 2px 20px #000}
+@keyframes vlTrama{to{-webkit-mask-position:520px 260px;mask-position:520px 260px}}
+.p-amarillo{background:var(--vy);color:var(--ink)}
+.p-amarillo .vl-num span{color:var(--vr)}
+.p-rojo{background:var(--vr)}
+.p-rojo .vl-num span{color:var(--vy)}
+.p-ink{background:linear-gradient(120deg,#0d0c16 40%,#2a0f3c)}
+.p-ink .vl-num span{background:linear-gradient(90deg,var(--vf),var(--vy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vl-trio{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px}
+.vl-trio li{background:var(--ink);color:#fff;border-radius:18px;padding:20px 18px}
+.vl-trio b{display:block;font:900 clamp(24px,2.6vw,38px)/1 'League Spartan',Arial,sans-serif}
+.vl-trio span{display:block;margin-top:6px;color:var(--vy);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.vl-verbs{display:flex;flex-direction:column;gap:0;margin:10px 0 0!important}
+.vl-verbs span{font:900 clamp(44px,8vw,128px)/.9 'League Spartan',Arial,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px #fff;transition:color .4s}
+.vl-verbs span.on{color:#fff}
+@media(max-width:899px){.vl-panel{min-height:auto}.vl-panel-in{grid-template-columns:1fr}.vl-trio{grid-template-columns:1fr}}
+.vl-rise{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.vl-in .vl-rise,.vl-rise.vl-in{opacity:1;transform:none}
+.motion-off .vl-rise{opacity:1;transform:none}
+
+/* ---------- logotipo ---------- */
+.vl-logo-stage{background:radial-gradient(circle at 30% 20%,#2b1640,#0d0c16 65%);border-radius:28px;padding:clamp(40px,8vw,110px) clamp(20px,6vw,90px);display:grid;place-items:center;gap:26px;border:1px solid rgba(255,255,255,.08)}
+.vl-logo-art{position:relative;width:min(720px,100%)}
+.vl-logo-art img{width:100%;height:auto}
+.vl-grid{position:absolute;inset:-6%;opacity:0;transition:opacity .5s;pointer-events:none;
+  background-image:linear-gradient(rgba(183,205,32,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(183,205,32,.55) 1px,transparent 1px);background-size:calc(100%/16) calc(100%/4)}
+.vl-safe{position:absolute;inset:-14% -5.5%;border:1.5px dashed var(--vf);opacity:0;transition:opacity .5s;pointer-events:none}
+.vl-safe i{position:absolute;font:italic 700 14px/1 'Montserrat',Arial,sans-serif;color:var(--vf)}
+.vl-safe i:nth-child(1){top:4px;left:50%}.vl-safe i:nth-child(2){bottom:4px;left:50%}.vl-safe i:nth-child(3){left:6px;top:45%}.vl-safe i:nth-child(4){right:6px;top:45%}
+.vl-logo-stage.show-grid .vl-grid,.vl-logo-stage.show-safe .vl-safe{opacity:1}
+.vl-logo-tog{display:flex;gap:8px}
+.vl-logo-tog button{background:none;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:9px 16px;cursor:pointer;font-size:13px}
+.vl-logo-tog button[aria-pressed="true"]{background:var(--vl);color:var(--ink);border-color:var(--vl)}
+.vl-cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);margin:clamp(36px,5vw,60px) 0}
+.vl-cols3 p{color:#c9c6d6;line-height:1.6;margin:0}
+.vl-cols3 h4{font-size:22px}
+.vl-versions3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.vl-v3{background:#16142a;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.vl-v3-art{height:170px;display:grid;place-items:center;background:#0d0c16;border-radius:14px;margin-bottom:10px;padding:18px;text-align:center}
+.vl-v3-art img{max-height:70px;width:auto;margin:0 auto}
+.vl-v3-art img.sym{max-height:90px}
+.vl-lema{display:block;font:600 11px/1 'Montserrat',Arial,sans-serif;letter-spacing:.32em;color:#fff;margin-top:10px}
+.vl-circle{width:120px;height:120px;border-radius:50%;background:#1b1830;display:grid;place-items:center;box-shadow:0 0 0 2px var(--vf)}
+.vl-circle img.sym{max-height:58px}
+.vl-v3 small{color:#a9a6b8;line-height:1.45}
+@media(max-width:860px){.vl-cols3,.vl-versions3{grid-template-columns:1fr}}
+
+/* ---------- versiones de color ---------- */
+.vl-ver-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,42vw),1fr));gap:12px}
+.vl-ver{background:var(--bg);border-radius:18px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:20px;transition:background .5s;cursor:default}
+.vl-ver b{font:700 12px/1.2 'Montserrat',Arial,sans-serif;color:var(--fg);letter-spacing:.06em;transition:color .5s;text-align:center}
+.vl-logo-m{display:block;width:82%;aspect-ratio:720/178;background:var(--fg);-webkit-mask:url(vl-m-logo.png) center/contain no-repeat;mask:url(vl-m-logo.png) center/contain no-repeat;transition:background .5s,transform .5s}
+.vl-ver:hover{background:var(--fg)}
+.vl-ver:hover .vl-logo-m{background:var(--bg);transform:scale(1.04) rotate(-2deg)}
+.vl-ver:hover b{color:var(--bg)}
+.vl-nope{margin-top:clamp(40px,6vw,70px);background:#16142a;border-radius:24px;padding:clamp(24px,4vw,44px);border-left:6px solid var(--vr)}
+.vl-nope p{color:#c9c6d6;line-height:1.6}
+.vl-nope ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 26px}
+.vl-nope li{position:relative;padding-left:32px;line-height:1.5}
+.vl-nope li::before{content:"✕";position:absolute;left:0;top:-1px;width:22px;height:22px;border-radius:50%;background:var(--vr);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:800}
+@media(max-width:700px){.vl-nope ul{grid-template-columns:1fr}}
+
+/* ---------- paleta ---------- */
+.vl-palette{display:flex;height:min(70vh,560px);border-radius:26px;overflow:hidden;gap:0}
+.vl-sw{flex:1;background:var(--c);border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:22px;transition:flex .6s cubic-bezier(.2,.8,.2,1);position:relative;color:#fff;min-width:0}
+.vl-sw-lima,.vl-sw-amarillo{color:var(--ink)}
+.vl-sw:hover,.vl-sw:focus-visible{flex:2.4}
+.vl-sw-name{font:900 clamp(20px,2vw,32px)/1 'League Spartan',Arial,sans-serif}
+.vl-sw-use{font-size:13px;margin:6px 0 12px;opacity:.85}
+.vl-sw dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13px;white-space:nowrap}
+.vl-sw dt{font-weight:800;letter-spacing:.1em;opacity:.7}.vl-sw dd{margin:0;font-variant-numeric:tabular-nums}
+.vl-sw-copy{position:absolute;top:18px;left:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.vl-sw:hover .vl-sw-copy{opacity:.8}
+.vl-sw.copied .vl-sw-copy{opacity:1}
+@media(max-width:800px){.vl-palette{flex-direction:column;height:auto}.vl-sw{min-height:150px}.vl-sw:hover{flex:1}}
+.vl-combos{margin-top:clamp(40px,6vw,70px)}
+.vl-combos>p{color:#c9c6d6;margin:0 0 18px}
+.vl-combo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vl-combo{background:var(--a);color:var(--b);border-radius:20px;aspect-ratio:5/4;display:flex;flex-direction:column;justify-content:space-between;padding:22px;transition:background .5s,color .5s;cursor:default}
+.vl-combo span{font:900 clamp(60px,9vw,140px)/.9 'League Spartan',Arial,sans-serif;letter-spacing:-.04em}
+.vl-combo b{font-size:14px}
+.vl-combo:hover{background:var(--b);color:var(--a)}
+@media(max-width:700px){.vl-combo-row{grid-template-columns:1fr}}
+
+/* ---------- tipografía ---------- */
+.vl-type-rows{display:grid;gap:12px}
+.vl-type-row{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(18px,4vw,50px);align-items:center;background:#16142a;border-radius:22px;padding:clamp(20px,3vw,36px)}
+.vl-type-row b{font:800 clamp(22px,2.2vw,32px)/1.1 'League Spartan',Arial,sans-serif;display:block;margin-bottom:8px}
+.vl-type-row p{margin:0;color:#c9c6d6;line-height:1.55}
+.vl-type-sample{font-size:clamp(54px,7vw,110px);line-height:1;color:#fff}
+.vl-type-sample.logo img{max-width:420px;width:100%}
+.vl-type-sample.univ{font-family:'Univers','Univers LT Std','Helvetica Neue',Arial,sans-serif;font-weight:700;letter-spacing:-.02em;color:var(--vl)}
+.vl-type-sample.mont{font-family:'Montserrat',Arial,sans-serif;font-weight:500;color:var(--vf)}
+@media(max-width:760px){.vl-type-row{grid-template-columns:1fr}}
+
+/* ---------- frase con trama ---------- */
+.vl-phrase{position:relative;background:var(--vl);color:var(--ink);padding:clamp(90px,14vw,200px) 5vw;text-align:center;overflow:hidden}
+.vl-phrase-trama{position:absolute;inset:-30%;background:var(--vf);opacity:.9;-webkit-mask:url(vl-m-arcos-desfasados.png) 0 0/640px auto repeat;mask:url(vl-m-arcos-desfasados.png) 0 0/640px auto repeat;animation:vlTrama2 50s linear infinite}
+@keyframes vlTrama2{to{-webkit-mask-position:-640px 290px;mask-position:-640px 290px}}
+.vl-phrase p{position:relative;margin:0;display:inline-flex;flex-direction:column;align-items:center;background:var(--ink);color:#fff;padding:clamp(24px,4vw,50px) clamp(24px,5vw,70px);border-radius:28px;transform:rotate(-2deg)}
+.vl-phrase span{font:800 clamp(28px,4.4vw,70px)/1 'League Spartan',Arial,sans-serif;letter-spacing:-.03em}
+.vl-phrase em{font:400 clamp(56px,9vw,150px)/.9 'Alex Brush',cursive;color:var(--vl);margin-top:.05em}
+
+/* ---------- sistema gráfico ---------- */
+.vl-res-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.vl-res{background:var(--cream);color:var(--ink);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:220px;transition:background .4s,transform .4s;cursor:default}
+.vl-res .vl-mask{height:92px;--col:var(--ink);transition:background .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.vl-res b{font:800 16px/1.1 'League Spartan',Arial,sans-serif}
+.vl-res small{font-size:12.5px;line-height:1.45;color:#4a4757}
+.vl-res:nth-child(5n+1):hover{background:var(--vf)}.vl-res:nth-child(5n+2):hover{background:var(--vl)}.vl-res:nth-child(5n+3):hover{background:var(--va);color:#fff}.vl-res:nth-child(5n+4):hover{background:var(--vy)}.vl-res:nth-child(5n):hover{background:var(--vr);color:#fff}
+.vl-res:hover .vl-mask{transform:scale(1.12) rotate(-6deg)}
+.vl-res:nth-child(5n+3):hover .vl-mask,.vl-res:nth-child(5n):hover .vl-mask{--col:#fff}
+.vl-res:nth-child(5n+3):hover small,.vl-res:nth-child(5n):hover small{color:#fff}
+@media(max-width:1000px){.vl-res-grid{grid-template-columns:repeat(2,1fr)}}
+.vl-tramas{margin-top:clamp(50px,7vw,90px);display:grid;gap:14px}
+.vl-trama{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(18px,4vw,50px);background:#16142a;border-radius:22px;overflow:hidden}
+.vl-trama-fill{height:220px;background:linear-gradient(90deg,var(--vf),var(--vy));-webkit-mask:var(--m) 0 0/auto 220px repeat-x;mask:var(--m) 0 0/auto 220px repeat-x;animation:vlSlide 22s linear infinite}
+.vl-trama:nth-child(3) .vl-trama-fill{background:linear-gradient(90deg,var(--vl),var(--vf));animation-direction:reverse}
+.vl-trama:nth-child(4) .vl-trama-fill{background:linear-gradient(90deg,var(--va),var(--vf),var(--vl))}
+@keyframes vlSlide{to{-webkit-mask-position:-1000px 0;mask-position:-1000px 0}}
+.vl-trama p{padding:22px 26px 22px 0;margin:0;color:#c9c6d6;line-height:1.6}
+.vl-trama b{color:#fff}
+@media(max-width:760px){.vl-trama{grid-template-columns:1fr}.vl-trama p{padding:0 22px 22px}}
+.vl-acid{margin-top:clamp(50px,7vw,90px)}
+.vl-acid>p{color:#c9c6d6;margin:0 0 18px}
+.vl-acid-strip{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 24px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.vl-acid-card{flex:0 0 clamp(170px,19vw,260px);aspect-ratio:3/4;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.vl-acid-card img{width:100%;height:100%;object-fit:cover;animation:vlLiquid 14s ease-in-out infinite alternate}
+.vl-acid-card:nth-child(2n) img{animation-duration:18s;animation-direction:alternate-reverse}
+.vl-acid-card:hover{transform:translateY(-10px) rotate(-2deg)}
+@keyframes vlLiquid{0%{transform:scale(1.05);filter:hue-rotate(0deg)}100%{transform:scale(1.35) translate(-6%,4%);filter:hue-rotate(28deg)}}
+
+/* ---------- fotografía ---------- */
+.vl-photo-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-auto-rows:minmax(200px,auto);gap:12px}
+.vl-photo-grid .tall{grid-row:span 2}
+.vl-fig{margin:0;display:flex;flex-direction:column;gap:8px}
+.vl-fig figcaption{font-size:12.5px;color:#a9a6b8}
+.vl-zoom{border:0;padding:0;background:#16142a;border-radius:18px;overflow:hidden;cursor:zoom-in;flex:1;display:block;width:100%}
+.vl-zoom img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.vl-zoom:hover img{transform:scale(1.06)}
+.vl-photo .vl-zoom:hover img{filter:hue-rotate(40deg) saturate(1.3)}
+@media(max-width:800px){.vl-photo-grid{grid-template-columns:1fr 1fr}.vl-photo-grid .tall{grid-row:auto}}
+.vl-steps{list-style:none;counter-reset:s;padding:0;margin:clamp(30px,5vw,56px) 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vl-steps li{counter-increment:s;background:#16142a;border-radius:20px;padding:22px;position:relative}
+.vl-steps li::before{content:"0" counter(s);display:block;font:900 44px/1 'League Spartan',Arial,sans-serif;color:var(--vf);margin-bottom:10px}
+.vl-steps b{display:block;font:800 18px/1.1 'League Spartan',Arial,sans-serif;margin-bottom:6px}
+.vl-steps span{color:#c9c6d6;font-size:14px;line-height:1.55}
+@media(max-width:900px){.vl-steps{grid-template-columns:1fr 1fr}}
+.vl-tex{margin-top:clamp(50px,7vw,90px)}
+.vl-tex>p{color:#c9c6d6;max-width:760px;line-height:1.6}
+.vl-tex-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vl-tex-row figure{margin:0}
+.vl-tex-img{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:2/3;background:#000}
+.vl-tex-img img{width:100%;height:100%;object-fit:cover}
+.vl-tex-img.noise::after{content:"";position:absolute;inset:-50%;opacity:.35;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:vlGrain .5s steps(3) infinite}
+.vl-tex-img.glitch::before,.vl-tex-img.glitch::after{content:"";position:absolute;inset:0;background:var(--img) center/cover;mix-blend-mode:screen;opacity:0}
+.vl-tex-img.glitch::before{animation:vlGl 2.6s steps(1) infinite}
+.vl-tex-img.glitch::after{animation:vlGl2 2.6s steps(1) infinite}
+@keyframes vlGl{0%,100%{opacity:0}8%{opacity:.8;clip-path:inset(30% 0 52% 0);transform:translateX(-12px);background-color:#f0f}12%{opacity:.8;clip-path:inset(60% 0 20% 0);transform:translateX(10px)}16%{opacity:0}62%{opacity:.7;clip-path:inset(42% 0 40% 0);transform:translateX(14px)}66%{opacity:0}}
+@keyframes vlGl2{0%,100%{opacity:0}9%{opacity:.6;clip-path:inset(46% 0 34% 0);transform:translateX(16px);filter:hue-rotate(120deg)}14%{opacity:0}63%{opacity:.6;clip-path:inset(22% 0 66% 0);transform:translateX(-10px);filter:hue-rotate(-80deg)}67%{opacity:0}}
+.vl-tex-row figcaption{font-size:13.5px;color:#c9c6d6;line-height:1.5;margin-top:10px}
+.vl-tex-row figcaption b{display:block;color:#fff;font:800 18px/1.2 'League Spartan',Arial,sans-serif}
+@media(max-width:700px){.vl-tex-row{grid-template-columns:1fr 1fr}}
+
+/* ---------- afiches ---------- */
+.vl-posters{background:linear-gradient(180deg,#0d0c16,#1a0a24 50%,#0d0c16)}
+.vl-poster-row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,22px);perspective:1200px}
+.vl-poster{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;aspect-ratio:236/296;background:#000;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:0 20px 50px -20px #000;animation:vlBob 6s ease-in-out infinite}
+.vl-poster:nth-child(2n){margin-top:60px;animation-delay:-2s}.vl-poster:nth-child(3n){animation-delay:-4s}
+@keyframes vlBob{50%{translate:0 -10px}}
+.vl-poster img{width:100%;height:100%;object-fit:cover;animation:vlKen 12s ease-in-out infinite alternate}
+@keyframes vlKen{to{transform:scale(1.08)}}
+.vl-poster i{position:absolute;inset:0;background:var(--img) center/cover;mix-blend-mode:screen;opacity:0;pointer-events:none}
+.vl-poster i.g1{animation:vlPg 5s steps(1) infinite}
+.vl-poster i.g2{animation:vlPg2 5s steps(1) infinite}
+.vl-poster:nth-child(2) i{animation-delay:-1.3s}.vl-poster:nth-child(3) i{animation-delay:-2.6s}.vl-poster:nth-child(4) i{animation-delay:-3.4s}.vl-poster:nth-child(5) i{animation-delay:-4.1s}
+@keyframes vlPg{0%,100%{opacity:0}40%{opacity:.85;clip-path:inset(20% 0 66% 0);transform:translateX(-9px);filter:hue-rotate(90deg)}42%{opacity:.85;clip-path:inset(58% 0 28% 0);transform:translateX(8px)}44%{opacity:0}}
+@keyframes vlPg2{0%,100%{opacity:0}41%{opacity:.7;clip-path:inset(35% 0 50% 0);transform:translateX(11px);filter:hue-rotate(-90deg)}43%{opacity:0}}
+.vl-poster:hover{box-shadow:0 30px 80px -20px rgba(222,55,140,.7)}
+@media(max-width:900px){.vl-poster-row{grid-template-columns:repeat(2,1fr)}.vl-poster:nth-child(2n){margin-top:30px}}
+
+/* ---------- papelería ---------- */
+.vl-papel{background:var(--cream);color:var(--ink)}
+.vl-papel .vl-head p{color:#4a4757}.vl-papel .vl-tag{color:var(--vf)}
+.vl-bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:12px}
+.vl-bento .vl-fig{grid-row:span 1}
+.vl-bento .w2{grid-column:span 2}.vl-bento .w3{grid-column:span 3}.vl-bento .t2{grid-row:span 2}
+.vl-bento .vl-zoom{background:#e8e0d2;height:100%}
+.vl-bento .vl-zoom img{object-fit:contain;padding:10px}
+.vl-bento figcaption{color:#4a4757}
+.vl-bento .vl-fig{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.vl-bento .vl-fig.vl-in{opacity:1;transform:none}
+.motion-off .vl-bento .vl-fig{opacity:1;transform:none}
+@media(max-width:900px){.vl-bento{grid-template-columns:1fr 1fr}.vl-bento .w3{grid-column:span 2}}
+
+/* ---------- redes ---------- */
+.vl-ig{max-width:760px;margin:0 auto;background:#fff;color:#111;border-radius:28px;padding:22px 16px 16px;box-shadow:0 40px 100px -30px rgba(222,55,140,.6)}
+.vl-ig-top{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;padding:0 6px 16px}
+.vl-ig-av{width:64px;height:64px;border-radius:50%;background:#14172b;display:grid;place-items:center;padding:10px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--vf)}
+.vl-ig-top b{display:block;font-size:16px}.vl-ig-top small{color:#666;font-size:13px}
+.vl-ig-hl{grid-column:1/-1;list-style:none;display:flex;gap:18px;padding:12px 0 0;margin:0}
+.vl-ig-hl li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.vl-ig-hl img{width:54px;height:54px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px #ccc}
+.vl-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.vl-post{aspect-ratio:4/5;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif}
+.vl-post-q{background:var(--bg);color:var(--fg);padding:9% 8%;display:flex;flex-direction:column;justify-content:center}
+.vl-post-q p{margin:0;font:900 clamp(13px,2.6vw,24px)/1.02 'Montserrat',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.vl-post-q p span{display:inline-block;margin-right:.25em;opacity:0;transform:translateY(60%);animation:vlWord 6s infinite}
+.vl-post-q p span.acc{color:var(--acc);display:block}
+.vl-post-q small{position:absolute;bottom:6%;left:8%;font-size:clamp(7px,1vw,10px);opacity:.7}
+.vl-post-logo{position:absolute;top:7%;left:8%;width:28%;aspect-ratio:720/178;background:currentColor;-webkit-mask:url(vl-m-logo.png) left/contain no-repeat;mask:url(vl-m-logo.png) left/contain no-repeat;opacity:.9}
+@keyframes vlWord{0%{opacity:0;transform:translateY(60%)}8%,80%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(-40%)}}
+.vl-post-img img{width:100%;height:100%;object-fit:cover;animation:vlKen2 9s ease-in-out infinite alternate}
+.vl-post-img.flow img{animation:vlLiquid 9s ease-in-out infinite alternate}
+.vl-post-img.wing img{animation:vlWing 4s ease-in-out infinite}
+@keyframes vlKen2{0%{transform:scale(1);filter:hue-rotate(0)}100%{transform:scale(1.25);filter:hue-rotate(-25deg)}}
+@keyframes vlWing{0%,100%{transform:scale(1.05) rotate(0)}50%{transform:scale(1.15) rotate(-4deg) translateY(-3%)}}
+.vl-post-t{background:var(--g);padding:9% 8%;display:flex;flex-direction:column;color:#14172b}
+.vl-post-t small{font-size:clamp(6px,.9vw,9px);letter-spacing:.14em;text-transform:uppercase;color:var(--vf);font-weight:700}
+.vl-post-t h5{font:800 clamp(14px,2.4vw,24px)/1 'Montserrat',Arial,sans-serif;margin:.3em 0 .4em}
+.vl-post-t p{font-size:clamp(8px,1.2vw,12px);line-height:1.35;margin:0}
+.vl-bar{position:absolute;left:8%;right:8%;bottom:9%;height:3px;background:linear-gradient(90deg,var(--vf),var(--vy));transform-origin:left;animation:vlBar 3.5s ease-in-out infinite}
+@keyframes vlBar{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+.vl-feed .vl-post:nth-child(3n+2) img{animation-delay:-2s}
+.vl-feed .vl-post:nth-child(4) p span{animation-delay:.3s}.vl-feed .vl-post:nth-child(7) p span{animation-delay:.6s}
+.vl-post-q p span:nth-child(2){animation-delay:.12s!important}.vl-post-q p span:nth-child(3){animation-delay:.24s!important}.vl-post-q p span:nth-child(4){animation-delay:.36s!important}.vl-post-q p span:nth-child(5){animation-delay:.48s!important}.vl-post-q p span:nth-child(6){animation-delay:.6s!important}.vl-post-q p span:nth-child(7){animation-delay:.72s!important}
+.vl-redes-mocks{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;margin-top:clamp(40px,6vw,70px)}
+.vl-redes-mocks .wide{grid-column:1/-1}
+.vl-redes-mocks .vl-zoom{background:#fff}
+.vl-redes-mocks .vl-zoom img{object-fit:contain;max-height:620px}
+@media(max-width:760px){.vl-redes-mocks{grid-template-columns:1fr}}
+
+/* ---------- merch ---------- */
+.vl-merch{padding-left:0;padding-right:0}
+.vl-merch .vl-head{padding:0 clamp(18px,5vw,72px)}
+.vl-marquee{overflow:hidden;padding:8px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.vl-track{display:flex;gap:14px;width:max-content;animation:vlMarq 70s linear infinite}
+.vl-marquee.rev .vl-track{animation-direction:reverse;animation-duration:80s}
+.vl-marquee:hover .vl-track{animation-play-state:paused}
+.vl-mi{flex:none;border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;cursor:zoom-in;width:clamp(200px,22vw,300px);height:clamp(200px,22vw,300px);position:relative;transition:transform .4s}
+.vl-mi img{width:100%;height:100%;object-fit:contain}
+.vl-mi span{position:absolute;left:10px;bottom:10px;background:var(--ink);color:#fff;font-size:12px;padding:6px 10px;border-radius:99px;transform:translateY(140%);transition:transform .35s}
+.vl-mi:hover{transform:scale(1.04) rotate(-1.5deg)}
+.vl-mi:hover span{transform:none}
+.motion-off .vl-track,.motion-off .vl-band-track{animation:none}
+
+/* ---------- cierre ---------- */
+.vl-end{position:relative;min-height:70svh;display:grid;place-items:center;text-align:center;padding:100px 5vw;isolation:isolate;overflow:hidden}
+.vl-end .vl-hero-bg{background-image:url(vl-acid-9.webp)}
+.vl-end p{font:900 clamp(40px,7vw,120px)/.95 'League Spartan',Arial,sans-serif;letter-spacing:-.04em;margin:0 0 30px}
+.vl-end em{font:400 1.2em/1 'Alex Brush',cursive;color:var(--vl);display:block}
+.vl-end-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+@media (prefers-reduced-motion:reduce){.vl-view *,.vl-view *::before,.vl-view *::after{animation:none!important}}
