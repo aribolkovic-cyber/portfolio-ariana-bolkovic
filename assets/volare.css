@@ -408,3 +408,13 @@ html:not([data-view="volare"]) .vl-view{display:none!important}
 .vl-hero-canvas{inset:-40% 0!important;width:100%!important;height:180%!important}
 .vl-hero-logo{width:min(760px,86vw)!important}
 .vl-hero-logo{aspect-ratio:auto!important;width:min(1000px,94vw)!important;margin:0 auto!important}.vl-hero-logo video{display:block;width:100%;height:auto;margin:0 auto}
+.vl-ctx-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vl-ctx-card{border-radius:26px;padding:clamp(26px,3.4vw,46px);background:#16142a;border:1px solid #ffffff14}
+.vl-ctx-card h3{font:800 clamp(26px,2.8vw,40px)/1.05 'League Spartan',Arial,sans-serif;margin:.3em 0 .5em}
+.vl-ctx-card p{color:#c9c6d6;line-height:1.6;margin:0 0 1em}
+.vl-ctx-idea{background:var(--vf);color:#fff}.vl-ctx-idea p{color:#fff}.vl-ctx-idea .vl-tag{color:var(--ink)}
+.vl-ctx-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.vl-ctx-list li{display:flex;gap:12px;color:#e8e6f0}.vl-ctx-list b{min-width:110px;color:var(--vl)}
+.vl-verbs-mini{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0!important}
+.vl-verbs-mini span{background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font:800 15px/1 'League Spartan',Arial,sans-serif}
+@media(max-width:860px){.vl-ctx-grid{grid-template-columns:1fr}}

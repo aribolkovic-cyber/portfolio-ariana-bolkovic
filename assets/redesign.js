@@ -10,8 +10,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&header.clas
 document.addEventListener('click',function(e){if(header.classList.contains('menu-open')&&!header.contains(e.target))setMenu(false)});
 
 /* ---------- Secciones: cada ítem del menú muestra su parte del sitio ---------- */
-var VIEW={'inicio':'home','archivo':'home','trabajos':'home','posters':'home','cd':'home','logos':'home','community-manager':'cm','community-management':'cm','caso-bella':'bella','cm-bioferia':'bioferia','bioferia':'bioferia','motion-graphics':'motion','edicion-de-video':'video','la-bella-epoca':'bella','sobre-mi':'about','contacto':'about','volare':'volare','vl-redes':'volare'};
-var TOPS={'community-manager':1,'community-management':1,'motion-graphics':1,'edicion-de-video':1,'la-bella-epoca':1,'bioferia':1,'sobre-mi':1,'inicio':1,'volare':1};
+var VIEW={'inicio':'home','archivo':'home','trabajos':'home','posters':'home','cd':'home','logos':'home','community-manager':'cm','community-management':'cm','caso-bella':'bella','cm-bioferia':'bioferia','bioferia':'bioferia','motion-graphics':'motion','edicion-de-video':'video','la-bella-epoca':'bella','sobre-mi':'home','contacto':'home','logotipos':'home','volare':'volare','vl-redes':'volare'};
+var TOPS={'community-manager':1,'community-management':1,'motion-graphics':1,'edicion-de-video':1,'la-bella-epoca':1,'bioferia':1,'inicio':1,'volare':1};
 function refresh(){setTimeout(function(){try{window.ScrollTrigger&&ScrollTrigger.refresh();window.__lenis&&window.__lenis.resize&&window.__lenis.resize()}catch(e){}},60)}
 function scrollToY(y,instant){var l=window.__lenis;if(l&&!off()){try{l.scrollTo(y,{immediate:!!instant,offset:0});return}catch(e){}}window.scrollTo({top:y,behavior:instant?'auto':'smooth'})}
 function go(hash,instant){
@@ -110,38 +110,6 @@ if(window.AB_CASES&&typeof openPortfolio==='function'){var _op=openPortfolio;ope
   box.append(d)}catch(e){}}}
 /* ---------- Botones que abren un proyecto ---------- */
 document.querySelectorAll('[data-open-project]').forEach(function(b){b.addEventListener('click',function(){var i=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug===b.dataset.openProject});if(i>-1)openPortfolio(i)})});
-})();
-
-/* ---------- Cursor animado: sigue al mouse, crece sobre lo clickeable y suelta chispas al tocar ---------- */
-(function(){
-if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var root=document.documentElement;root.classList.add('cur-on');
-function mk(c,t){var e=document.createElement('div');e.className=c;if(t)e.textContent=t;document.body.appendChild(e);return e}
-var dot=mk('cur-dot'),ring=mk('cur-ring'),label=mk('cur-label');
-var COLS=['#ff3ea5','#f4f4f6','#ff8fd0','#c9c9cf'];
-var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,last=0,shown=true;
-addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px)';
-  if(!shown){shown=true;dot.style.opacity=ring.style.opacity=1}
-  var now=performance.now();if(!reduced&&!root.classList.contains('motion-off')&&now-last>28){last=now;trail(mx,my)}},{passive:true});
-document.addEventListener('mouseleave',function(){shown=false;dot.style.opacity=ring.style.opacity=0});
-(function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.transform='translate('+rx+'px,'+ry+'px)';label.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})();
-function trail(x,y){var t=document.createElement('div');t.className='cur-trail';t.style.background=COLS[Math.random()*2|0];document.body.appendChild(t);
-  t.animate([{transform:'translate('+x+'px,'+y+'px) scale(1)',opacity:.7},{transform:'translate('+(x+(Math.random()-.5)*14)+'px,'+(y+10)+'px) scale(0)',opacity:0}],{duration:520,easing:'ease-out'}).onfinish=function(){t.remove()}}
-var MEDIA='.portfolio-card,.fx-card,.cmi-card,.mx-tile,.vl-zoom,.vl-poster,.vl-acid-card,.grid-item,.interactive-logo,[data-zoom],.case-card,video';
-var LINK='a,button,[role=button],label,select,summary';
-document.addEventListener('mouseover',function(e){var t=e.target;
-  var m=t.closest&&t.closest(MEDIA),l=t.closest&&t.closest(LINK);
-  ring.classList.toggle('is-media',!!m);ring.classList.toggle('is-link',!m&&!!l);
-  label.classList.toggle('on',!!m);label.textContent=m&&m.tagName==='VIDEO'?'Play':'Ver'});
-addEventListener('mousedown',function(e){ring.classList.add('is-down');if(reduced||root.classList.contains('motion-off'))return;burst(e.clientX,e.clientY)});
-addEventListener('mouseup',function(){ring.classList.remove('is-down')});
-function burst(x,y){var G=['✦','✧','●','✦','★'];
-  for(var i=0;i<10;i++){var s=document.createElement('span');s.className='cur-spark';s.textContent=G[i%G.length];s.style.color=COLS[i%COLS.length];s.style.fontSize=(10+Math.random()*12)+'px';document.body.appendChild(s);
-    var a=Math.PI*2*i/10+Math.random()*.4,d=40+Math.random()*50;
-    s.animate([{transform:'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale(.3) rotate(0deg)',opacity:1},{transform:'translate('+(x+Math.cos(a)*d)+'px,'+(y+Math.sin(a)*d)+'px) translate(-50%,-50%) scale(1) rotate('+(Math.random()*180)+'deg)',opacity:0}],{duration:650+Math.random()*250,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=function(){this.effect.target.remove()}}
-  var r=document.createElement('div');r.className='cur-trail';r.style.cssText+='width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid #ff3ea5;background:transparent';document.body.appendChild(r);
-  r.animate([{transform:'translate('+x+'px,'+y+'px) scale(1)',opacity:1},{transform:'translate('+x+'px,'+y+'px) scale(7)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=function(){r.remove()}}
 })();
 
 /* ---------- Rubros: las fotos de cada rubro van pasando y Diseño gráfico abre Trabajos filtrado ---------- */
