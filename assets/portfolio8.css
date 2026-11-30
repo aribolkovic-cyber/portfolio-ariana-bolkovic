@@ -316,3 +316,18 @@ html.cur-native .star-cur,html.cur-native .star-lab{display:none}
 /* Pósters en Diseño gráfico */
 .rubro-panel .ari-posters{padding:90px 0 0!important;margin:0!important}
 #posters{scroll-margin-top:150px}
+/* ---------- Script (Alex Brush) pegada a la palabra en todos los títulos ---------- */
+.xtitle .x-script,h2.xtitle .x-script{font-family:'Alex Brush',cursive!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;display:block;line-height:1!important;transform:rotate(-4deg)!important;transform-origin:left center;position:relative;z-index:2;text-shadow:0 4px 22px #000c}
+.work-title .x-script{font-size:clamp(58px,7.4vw,116px)!important;margin:-.5em 0 0 1.05em!important}
+.me-copy h2 .x-script{font-size:clamp(56px,6.8vw,106px)!important;margin:-.5em 0 0 1.1em!important}
+.ct-card h2 .x-script{font-size:clamp(58px,7.8vw,120px)!important;margin:-.52em 0 0 1.3em!important}
+.rubro-panel h2.xtitle .x-script{font-size:clamp(48px,5.6vw,84px)!important;margin:-.5em 0 0 1em!important}
+@media(max-width:760px){
+ .work-title .x-script{font-size:58px!important;margin:-.46em 0 0 .9em!important}
+ .me-copy h2 .x-script{font-size:58px!important;margin:-.46em 0 0 1em!important}
+ .ct-card h2 .x-script{font-size:56px!important;margin:-.46em 0 0 .9em!important}
+ .rubro-panel h2.xtitle .x-script{font-size:50px!important;margin:-.46em 0 0 .8em!important}
+}
+.work-title .x-top{color:#f4f4f6!important;-webkit-text-fill-color:#f4f4f6!important;background:none!important}
+.work-title .x-script,.me-copy h2 .x-script,.ct-card h2 .x-script,.rubro-panel h2.xtitle .x-script{margin-top:-.3em!important}
+@media(max-width:760px){.work-title .x-script,.me-copy h2 .x-script,.ct-card h2 .x-script,.rubro-panel h2.xtitle .x-script{margin-top:-.28em!important}}
