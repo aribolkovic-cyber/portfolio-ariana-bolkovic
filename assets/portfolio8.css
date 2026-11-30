@@ -226,3 +226,19 @@ dialog{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action
  .bx1{left:2%;top:-110px}.bx2{left:24%;top:-130px}.bx3{left:auto;right:24%;top:-128px}.bx4{right:2%;top:-104px}.bx5{right:-1%!important;top:64%!important}
 }
 @media(min-width:600px) and (max-width:860px){.me-photo-wrap{max-width:330px}}
+/* filtros que llevan a cada sección */
+.portfolio-filters .pf-jump{flex:none;display:inline-flex;align-items:center;gap:8px;font:600 15px/1 'League Spartan',Arial,sans-serif;padding:11px 20px;border-radius:40px;border:1px dashed #ff2fa088;color:#f2f2f4;text-decoration:none;transition:background .3s,border-color .3s,transform .3s}
+.portfolio-filters .pf-jump span{color:var(--pk);transition:transform .3s}
+.portfolio-filters .pf-jump:hover{border:1px solid var(--pk);background:#ff2fa01a;transform:translateY(-2px)}
+.portfolio-filters .pf-jump:hover span{transform:translateX(4px)}
+/* IA en sobre mí */
+.ai-tags span{border-color:#ff2fa055!important}
+/* gemas: siempre alrededor de la foto; los stickers aparecen de a uno */
+.stk.gem{opacity:1;transform:rotate(var(--r,0deg));animation:stkFloat 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.stk:not(.gem){transition:transform .7s cubic-bezier(.3,1.7,.5,1),opacity .35s}
+/* footer: sellos más chicos, se despliegan con el cursor */
+.bf-badge{width:clamp(62px,6.4vw,104px)!important;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .4s,translate .55s cubic-bezier(.2,1.4,.4,1)!important}
+.bf-badge b{font-size:clamp(8px,.78vw,11.5px)!important;padding:0 12%}
+.bf-pop{position:fixed;pointer-events:none;z-index:99998;font:14px/1 sans-serif;animation:bfPop .9s ease-out forwards}
+@keyframes bfPop{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(.3) rotate(120deg)}}
+@media(max-width:760px){.bf-badge{width:58px!important}.bf-badge b{font-size:7.5px!important}}

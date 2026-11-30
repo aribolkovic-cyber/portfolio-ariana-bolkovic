@@ -50,8 +50,11 @@ function render(cat){current=cat||current;grid.replaceChildren();
   if(more){more.parentNode.style.display=(current==='Todos'&&!showAll&&list.length>INITIAL)?'':'none';more.textContent='Ver todos los proyectos ('+list.length+')'}
   try{window.dispatchEvent(new Event('ab-grid'))}catch(e){}}
 window.renderPortfolio=renderPortfolio=function(c){render(c==='Todos'?'Todos':(CATS.indexOf(c)>=0?c:'Todos'))};
-if(filters){filters.replaceChildren();CATS.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',String(c==='Todos'));b.classList.toggle('active',c==='Todos');
-  b.onclick=function(){filters.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});render(c)};filters.append(b)})}
+// Community, motion y edición llevan directo a su sección completa (la misma del menú)
+var JUMP=[['Community manager','#community-manager'],['Motion graphics','#motion-graphics'],['Edición de video','#edicion-de-video']];
+if(filters){filters.replaceChildren();[CATS[0],CATS[1]].forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',String(c==='Todos'));b.classList.toggle('active',c==='Todos');
+  b.onclick=function(){filters.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});render(c)};filters.append(b)});
+  JUMP.forEach(function(j){var a=document.createElement('a');a.href=j[1];a.className='pf-jump';a.innerHTML=j[0]+' <span aria-hidden="true">→</span>';filters.append(a)})}
 if(more)more.addEventListener('click',function(){showAll=true;render()});
 render('Todos');
 })();
