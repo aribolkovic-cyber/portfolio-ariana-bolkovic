@@ -26,7 +26,7 @@ var W={ // especialidades (para filtrar) y técnicas (etiqueta visible)
  'infografia-emocianal':[[D],'Infografía'],
  'carta-de-menu-velvet-wash':[[D],'Editorial']};
 var ORDER=['branding-volare-1','bioferia','la-bella-epoca','portada-cd-enemies-to-lovers','revista-asiento001-proyecto-experimental','blur-heladeria',
-  'palabras-club-de-lectura','redes-sociales','loom-cherry-blur','valentino-pefume-personal-proyect','afiches','logotipos','carta-de-menu-velvet-wash'];
+  'palabras-club-de-lectura','redes-sociales','loom-cherry-blur','valentino-pefume-personal-proyect','carta-de-menu-velvet-wash'];
 var LINKS={'bioferia':{href:'#bioferia',title:'BioFeria Red Viva',cover:'assets/cover-bioferia.webp'},
   'la-bella-epoca':{href:'#la-bella-epoca',title:'La Bella Época',cover:'assets/cover-bella.webp'},
   'logotipos':{href:'#logotipos',title:'Selección de logotipos',cover:'assets/media-115.webp',open:'logos'},
@@ -78,7 +78,8 @@ chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(fu
 /* ventanas: serie de BioFeria y afiches */
 function opener(id){return function(){var d=document.getElementById(id);if(!d)return;d.showModal();d.scrollTop=0;try{window.dispatchEvent(new Event('resize'))}catch(e){}
   d.querySelectorAll('video.auto-loop').forEach(function(v){v.play&&v.play().catch(function(){})})}}
-window.abOpenSeries=opener('series-dialog');window.abOpenAfiches=opener('afiches-dialog');
+window.abOpenSeries=opener('series-dialog');
+window.abOpenAfiches=function(){window.abTab&&abTab('diseno');var el=document.getElementById('posters');if(el)setTimeout(function(){window.scrollTo({top:el.getBoundingClientRect().top+scrollY-150,behavior:'smooth'})},60)};
 ['series-dialog','afiches-dialog'].forEach(function(id){var d=document.getElementById(id);if(!d)return;
   d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){d.querySelectorAll('video').forEach(function(v){try{v.pause()}catch(e){}})})});
 })();

@@ -28,7 +28,20 @@ LOGOS.forEach(function(L){var f=document.createElement('figure');f.className='lg
   g.appendChild(f)});
 dlg.querySelector('.lgd-close').onclick=function(){dlg.close()};
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-window.abOpenLogos=function(){dlg.showModal();dlg.scrollTop=0};
+/* Logofolio animado en la página: dos filas de logos que pasan (como la franja de habilidades) */
+var slot=document.getElementById('logofolio-slot');
+function openLogo(L){if(L.slug){var i=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug===L.slug});if(i>=0)openPortfolio(i)}else if(L.href){try{history.pushState(null,'',L.href)}catch(_){}if(window.abGo)abGo(L.href);else location.hash=L.href}}
+if(slot){var lf=document.createElement('section');lf.className='lf-sec';lf.id='logotipos';lf.setAttribute('aria-labelledby','lf-title');
+  lf.innerHTML='<div class="lf-head"><p class="eyebrow">DISEÑO GRÁFICO · IDENTIDAD VISUAL</p><h2 id="lf-title" class="lf-h">Logofolio</h2><p class="lf-sub">Identidades que diseñé entre 2024 y 2026. Pasá el mouse para frenar; las que tienen caso se abren con un clic.</p></div>';
+  [0,1].forEach(function(r){var row=document.createElement('div');row.className='lf-row'+(r?' rev':'');var tr=document.createElement('div');tr.className='lf-track';
+    var list=r?LOGOS.slice(5).concat(LOGOS.slice(0,5)):LOGOS.slice();
+    for(var k=0;k<2;k++)list.forEach(function(L){var has=!!(L.href||L.slug),el=document.createElement(has?'button':'div');if(has)el.type='button';el.className='lf-tile'+(has?' has-case':'');
+      if(k)el.setAttribute('aria-hidden','true');
+      el.innerHTML='<img src="'+L.src+'" alt="'+(k?'':'Logo de '+L.name)+'" loading="lazy"><span class="lf-cap"><b>'+L.name+'</b> '+L.r+(has?' <i>Ver caso ↗</i>':'')+'</span>';
+      if(has)el.addEventListener('click',function(){openLogo(L)});tr.appendChild(el)});
+    row.appendChild(tr);lf.appendChild(row)});
+  slot.replaceWith(lf)}
+window.abOpenLogos=function(){var el=document.getElementById('logotipos');if(el){window.abTab&&abTab('diseno');setTimeout(function(){window.scrollTo({top:el.getBoundingClientRect().top+scrollY-150,behavior:'smooth'})},60)}else{dlg.showModal();dlg.scrollTop=0}};
 
 /* ---------- Scroll garantizado dentro de cualquier ventana abierta ---------- */
 function openDlg(){var o=[].slice.call(document.querySelectorAll('dialog[open]'));return o[o.length-1]||null}
