@@ -10,8 +10,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&header.clas
 document.addEventListener('click',function(e){if(header.classList.contains('menu-open')&&!header.contains(e.target))setMenu(false)});
 
 /* ---------- Secciones: cada ítem del menú muestra su parte del sitio ---------- */
-var VIEW={'inicio':'home','archivo':'home','trabajos':'home','posters':'home','cd':'home','logos':'home','community-manager':'cm','community-management':'cm','caso-bella':'bella','cm-bioferia':'bioferia','bioferia':'bioferia','motion-graphics':'motion','edicion-de-video':'video','la-bella-epoca':'bella','sobre-mi':'about','contacto':'about'};
-var TOPS={'community-manager':1,'community-management':1,'motion-graphics':1,'edicion-de-video':1,'la-bella-epoca':1,'bioferia':1,'sobre-mi':1,'inicio':1};
+var VIEW={'inicio':'home','archivo':'home','trabajos':'home','posters':'home','cd':'home','logos':'home','community-manager':'cm','community-management':'cm','caso-bella':'bella','cm-bioferia':'bioferia','bioferia':'bioferia','motion-graphics':'motion','edicion-de-video':'video','la-bella-epoca':'bella','sobre-mi':'about','contacto':'about','volare':'volare','vl-redes':'volare'};
+var TOPS={'community-manager':1,'community-management':1,'motion-graphics':1,'edicion-de-video':1,'la-bella-epoca':1,'bioferia':1,'sobre-mi':1,'inicio':1,'volare':1};
 function refresh(){setTimeout(function(){try{window.ScrollTrigger&&ScrollTrigger.refresh();window.__lenis&&window.__lenis.resize&&window.__lenis.resize()}catch(e){}},60)}
 function scrollToY(y,instant){var l=window.__lenis;if(l&&!off()){try{l.scrollTo(y,{immediate:!!instant,offset:0});return}catch(e){}}window.scrollTo({top:y,behavior:instant?'auto':'smooth'})}
 function go(hash,instant){
@@ -54,7 +54,7 @@ lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});lb.addEven
 lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
 function bindZoom(container){var bs=[].slice.call(container.querySelectorAll('[data-zoom]')),items=bs.map(function(b){return {src:b.dataset.zoom,cap:b.dataset.cap}});
   bs.forEach(function(b,i){b.addEventListener('click',function(e){if(b.dataset.dragged==='1'){e.preventDefault();return}openLb(items,i)})})}
-document.querySelectorAll('.ring,.cmx-grid-items').forEach(bindZoom);
+document.querySelectorAll('.ring,.cmx-grid-items,.vl-zgroup').forEach(bindZoom);
 
 /* ---------- Anillo 3D de historias ---------- */
 document.querySelectorAll('.ring').forEach(function(ring){
