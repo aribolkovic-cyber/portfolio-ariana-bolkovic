@@ -41,7 +41,7 @@ if(slot){var lf=document.createElement('section');lf.className='lf-sec';lf.id='l
       if(has)el.addEventListener('click',function(){openLogo(L)});tr.appendChild(el)});
     row.appendChild(tr);lf.appendChild(row)});
   slot.replaceWith(lf)}
-window.abOpenLogos=function(){var el=document.getElementById('logotipos');if(el){window.abTab&&abTab('diseno');setTimeout(function(){window.scrollTo({top:el.getBoundingClientRect().top+scrollY-150,behavior:'smooth'})},60)}else{dlg.showModal();dlg.scrollTop=0}};
+window.abOpenLogos=function(){var el=document.getElementById('logotipos');if(el){window.abTab&&abTab('diseno');setTimeout(function(){var y=el.getBoundingClientRect().top+scrollY-150,l=window.__lenis;if(l&&l.scrollTo){try{l.scrollTo(y,{duration:1});return}catch(_){}}window.scrollTo({top:y,behavior:'smooth'})},180)}else{dlg.showModal();dlg.scrollTop=0}};
 
 /* ---------- Scroll garantizado dentro de cualquier ventana abierta ---------- */
 function openDlg(){var o=[].slice.call(document.querySelectorAll('dialog[open]'));return o[o.length-1]||null}
