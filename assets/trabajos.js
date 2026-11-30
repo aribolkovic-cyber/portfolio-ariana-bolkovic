@@ -39,6 +39,7 @@ function card(slug){var w=W[slug];
     return a}
   var i=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug===slug});if(i<0)return null;var p=PORTFOLIO_PROJECTS[i];
   var v=slug==='branding-volare-1'?'assets/volare-teaser.mp4':p.coverVideo,cp=slug==='branding-volare-1'?'assets/volare-teaser.jpg':p.cover;
+  if(slug==='portada-cd-enemies-to-lovers'){v='assets/enemies-cover.mp4';cp='assets/enemies-cover.jpg'}
   var b=document.createElement('button');b.type='button';b.className='portfolio-card'+(slug==='branding-volare-1'?' pf-hero':'');b.setAttribute('aria-label','Ver proyecto: '+p.title);
   b.innerHTML='<div class="portfolio-cover">'+(v?'<video class="cover-video" src="'+v+'" poster="'+cp+'" muted loop playsinline autoplay preload="metadata"></video>':'<img loading="lazy" alt="'+p.title+'" src="'+cp+'">')+'<span class="cover-arrow" aria-hidden="true"><span class="ico ico-ne" aria-hidden="true"></span></span></div><div class="portfolio-card-line"><h3>'+p.title+'</h3></div><p>'+w[1]+'</p>';
   b.onclick=function(){openPortfolio(i)};return b}

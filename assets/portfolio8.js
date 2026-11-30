@@ -28,7 +28,7 @@ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 window.abOpenLogos=function(){var w=document.getElementById('logotipos');if(w){window.abTab&&abTab('diseno');w.scrollIntoView({behavior:'smooth',block:'start'})}else{dlg.showModal();dlg.scrollTop=0}};
 var dp=document.querySelector('.rubro-panel[data-panel="diseno"]');
 if(dp){var wall=document.createElement('div');wall.className='logo-wall';wall.id='logotipos';
-  wall.innerHTML='<div class="lw-head"><p class="eyebrow">LOGOFOLIO</p><h3 class="xtitle lw-title"><span class="x-top">Logo</span><span class="x-script ari-serif">tipos</span></h3><p class="lw-sub">Identidades que diseñé entre 2024 y 2026, en su versión plana. Las que tienen caso completo se abren con un clic.</p></div><div class="lw-grid"></div>';
+  wall.innerHTML='<div class="lw-head"><p class="eyebrow">DISEÑO GRÁFICO · IDENTIDAD</p><h3 class="lw-title">Logofolio</h3><p class="lw-sub">Identidades que diseñé entre 2024 y 2026, en su versión plana. Las que tienen caso completo se abren con un clic.</p></div><div class="lw-grid"></div>';
   var lg=wall.querySelector('.lw-grid');
   LOGOS.forEach(function(L,i){var has=!!(L.href||L.slug),el=document.createElement(has?'a':'figure');el.className='lw-item'+(has?' has-case':'');el.style.setProperty('--i',i);
     if(has){el.href=L.href||'#trabajos';el.setAttribute('aria-label','Ver caso: '+L.name)}
@@ -50,6 +50,14 @@ addEventListener('wheel',function(e){var d=openDlg();if(!d||e.ctrlKey)return;
   var sc=scroller(d),k=e.deltaMode===1?40:(e.deltaMode===2?sc.clientHeight:1);e.preventDefault();e.stopPropagation();sc.scrollTop+=e.deltaY*k},{capture:true,passive:false});
 addEventListener('keydown',function(e){var d=openDlg();if(!d)return;var sc=scroller(d),m={ArrowDown:60,ArrowUp:-60,PageDown:sc.clientHeight*.9,PageUp:-sc.clientHeight*.9,' ':sc.clientHeight*.9,Home:-1e9,End:1e9}[e.key];
   if(m===undefined||/INPUT|TEXTAREA|VIDEO/.test((e.target||{}).tagName||''))return;e.preventDefault();sc.scrollBy({top:m,behavior:'smooth'})},true);
+var DSTACK=[];window.__abDlgStack=DSTACK;var skipPop=0;
+function onDlg(d){var i=DSTACK.indexOf(d);if(d.open){if(i<0){DSTACK.push(d);try{history.pushState({abDlg:DSTACK.length},'',location.href)}catch(_){}}}
+  else if(i>=0){DSTACK.splice(i,1);if(d.__abByBack){d.__abByBack=false}else if(history.state&&history.state.abDlg){skipPop++;history.back()}}}
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.target.tagName==='DIALOG')onDlg(m.target)})}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['open']});
+document.querySelectorAll('dialog[open]').forEach(onDlg);
+addEventListener('popstate',function(e){
+  if(skipPop>0){skipPop--;e.stopImmediatePropagation();return}
+  var d=DSTACK[DSTACK.length-1];if(d){e.stopImmediatePropagation();d.__abByBack=true;try{d.close()}catch(_){d.removeAttribute('open')}}},true);
 document.addEventListener('close',function(){if(!openDlg()){root.classList.remove('portfolio-dialog-open');try{window.__lenis&&window.__lenis.start()}catch(_){}}},true);
 
 /* ---------- Sobre mí: stickers que aparecen alrededor de la foto ---------- */
@@ -85,10 +93,14 @@ var lab=document.createElement('div');lab.className='star-lab';lab.textContent='
 var x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,rot=0,last=0,big=false;
 addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;cur.style.opacity=1;var n=performance.now();if(!off()&&n-last>45){last=n;trail(x,y,false)}},{passive:true});
 document.addEventListener('mouseleave',function(){cur.style.opacity=0;lab.classList.remove('on')});
-function host(){var ds=document.querySelectorAll('dialog[open]');return ds.length?ds[ds.length-1]:document.body}
+function host(){for(var i=DSTACK.length-1;i>=0;i--){if(DSTACK[i].open)return DSTACK[i]}var ds=document.querySelectorAll('dialog[open]');return ds.length?ds[ds.length-1]:document.body}
+var probe=document.createElement('i');probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;visibility:hidden';
 var hostEl=document.body,ox=0,oy=0;
-(function loop(){var h=host();if(h!==hostEl||cur.parentNode!==h){hostEl=h;h.appendChild(cur);h.appendChild(lab)}
-  ox=0;oy=0;if(h!==document.body&&getComputedStyle(h).transform!=='none'){var hr=h.getBoundingClientRect();ox=hr.left;oy=hr.top}
+var chk=0;
+(function loop(){var h=host();if(h!==hostEl||cur.parentNode!==h){hostEl=h;h.appendChild(cur);h.appendChild(lab);h.appendChild(probe)}
+  var pr=probe.getBoundingClientRect();ox=pr.left;oy=pr.top;
+  // red de seguridad: si la estrella no quedó donde está el mouse, se muestra también el cursor normal
+  if(++chk%30===0&&cur.style.opacity==='1'){var cr=cur.getBoundingClientRect(),ok=Math.abs(cr.left+cr.width/2-cx)<40&&Math.abs(cr.top+cr.height/2-cy)<40&&getComputedStyle(cur).visibility!=='hidden';root.classList.toggle('cur-native',!ok)}
   cx+=(x-cx)*.35;cy+=(y-cy)*.35;rot+=off()?0:1.2;cur.style.transform='translate('+(cx-ox)+'px,'+(cy-oy)+'px) rotate('+rot+'deg) scale('+(big?1.7:1)+')';lab.style.transform='translate('+(cx+20-ox)+'px,'+(cy+16-oy)+'px)';requestAnimationFrame(loop)})();
 var MEDIA='.portfolio-card,.cmi-card,.mx-tile,.vl-zoom,.vl-poster,.grid-item,.lgd-item,[data-zoom],video';
 document.addEventListener('mouseover',function(e){var t=e.target,m=t.closest&&t.closest(MEDIA),l=t.closest&&t.closest('a,button,[role=button],label,select,summary');
