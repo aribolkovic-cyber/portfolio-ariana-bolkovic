@@ -21,7 +21,7 @@ function go(hash,instant){
   if(changed){refresh();scrollToY(0,true)}
   var RUB={'community-manager':'cm','community-management':'cm','motion-graphics':'motion','edicion-de-video':'video','trabajos':null};
   if(id in RUB&&RUB[id]&&window.abTab){window.abTab(RUB[id]);id='trabajos'}
-  if((id==='logotipos'||id==='logos')&&window.abTab){window.abTab('diseno');id='logotipos'}
+  if((id==='logotipos'||id==='logos'||id==='posters')&&window.abTab){window.abTab('diseno');if(id==='logos')id='logotipos'}
   var el=document.getElementById(id);
   if(TOPS[id]){if(!changed)scrollToY(0,instant);return}
   if(el)setTimeout(function(){var y=el.getBoundingClientRect().top+window.scrollY-80;scrollToY(Math.max(0,y),changed||instant)},changed?120:0);

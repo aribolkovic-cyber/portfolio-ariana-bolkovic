@@ -313,3 +313,6 @@ html.cur-on.cur-native a,html.cur-on.cur-native button{cursor:pointer!important}
 html.cur-native .star-cur,html.cur-native .star-lab{display:none}
 /* Logofolio: un solo título, misma tipografía */
 .lw-title{font:800 clamp(44px,5.4vw,84px)/.9 'League Spartan',Arial,sans-serif!important;letter-spacing:-.04em;color:#f4f4f6;margin:6px 0 12px}
+/* Pósters en Diseño gráfico */
+.rubro-panel .ari-posters{padding:90px 0 0!important;margin:0!important}
+#posters{scroll-margin-top:150px}
