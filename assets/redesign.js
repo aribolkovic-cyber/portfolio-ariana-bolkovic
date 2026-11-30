@@ -10,8 +10,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&header.clas
 document.addEventListener('click',function(e){if(header.classList.contains('menu-open')&&!header.contains(e.target))setMenu(false)});
 
 /* ---------- Secciones: cada ítem del menú muestra su parte del sitio ---------- */
-var VIEW={'inicio':'home','archivo':'home','trabajos':'home','posters':'home','cd':'home','logos':'home','community-manager':'cm','community-management':'cm','caso-bella':'bella','cm-bioferia':'bioferia','bioferia':'bioferia','motion-graphics':'motion','edicion-de-video':'video','la-bella-epoca':'bella','sobre-mi':'home','contacto':'home','logotipos':'home','volare':'volare','vl-redes':'volare'};
-var TOPS={'community-manager':1,'community-management':1,'motion-graphics':1,'edicion-de-video':1,'la-bella-epoca':1,'bioferia':1,'inicio':1,'volare':1};
+var VIEW={'inicio':'home','archivo':'home','trabajos':'home','posters':'home','cd':'home','logos':'home','community-manager':'home','community-management':'home','caso-bella':'bella','cm-bioferia':'bioferia','bioferia':'bioferia','motion-graphics':'home','edicion-de-video':'home','la-bella-epoca':'bella','sobre-mi':'home','contacto':'home','logotipos':'home','volare':'volare','vl-redes':'volare'};
+var TOPS={'la-bella-epoca':1,'bioferia':1,'inicio':1,'volare':1};
 function refresh(){setTimeout(function(){try{window.ScrollTrigger&&ScrollTrigger.refresh();window.__lenis&&window.__lenis.resize&&window.__lenis.resize()}catch(e){}},60)}
 function scrollToY(y,instant){var l=window.__lenis;if(l&&!off()){try{l.scrollTo(y,{immediate:!!instant,offset:0});return}catch(e){}}window.scrollTo({top:y,behavior:instant?'auto':'smooth'})}
 function go(hash,instant){
@@ -19,6 +19,8 @@ function go(hash,instant){
   root.dataset.view=v;setMenu(false);
   menu.querySelectorAll('a[href^="#"]').forEach(function(a){var t=a.getAttribute('href').slice(1);a.classList.toggle('current',VIEW[t]===v&&(v!=='home'||t==='trabajos'))});
   if(changed){refresh();scrollToY(0,true)}
+  var RUB={'community-manager':'cm','community-management':'cm','motion-graphics':'motion','edicion-de-video':'video','trabajos':null};
+  if(id in RUB&&RUB[id]&&window.abTab){window.abTab(RUB[id]);id='trabajos'}
   var el=document.getElementById(id);
   if(TOPS[id]){if(!changed)scrollToY(0,instant);return}
   if(el)setTimeout(function(){var y=el.getBoundingClientRect().top+window.scrollY-80;scrollToY(Math.max(0,y),changed||instant)},changed?120:0);
