@@ -407,3 +407,4 @@ html:not([data-view="volare"]) .vl-view{display:none!important}
 .vl-hero-in{text-align:center}
 .vl-hero-canvas{inset:-40% 0!important;width:100%!important;height:180%!important}
 .vl-hero-logo{width:min(760px,86vw)!important}
+.vl-hero-logo{aspect-ratio:auto!important;width:min(1000px,94vw)!important;margin:0 auto!important}.vl-hero-logo video{display:block;width:100%;height:auto;margin:0 auto}
