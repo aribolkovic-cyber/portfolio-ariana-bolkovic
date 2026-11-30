@@ -331,3 +331,68 @@ html.cur-native .star-cur,html.cur-native .star-lab{display:none}
 .work-title .x-top{color:#f4f4f6!important;-webkit-text-fill-color:#f4f4f6!important;background:none!important}
 .work-title .x-script,.me-copy h2 .x-script,.ct-card h2 .x-script,.rubro-panel h2.xtitle .x-script{margin-top:-.3em!important}
 @media(max-width:760px){.work-title .x-script,.me-copy h2 .x-script,.ct-card h2 .x-script,.rubro-panel h2.xtitle .x-script{margin-top:-.28em!important}}
+/* ===== Revisión: grilla en 2 columnas con portadas parejas ===== */
+#portfolio-grid.portfolio-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;columns:auto!important}
+#portfolio-grid .portfolio-card,#portfolio-grid .portfolio-card.pf-hero{margin:0!important;grid-column:auto!important;column-span:none!important}
+#portfolio-grid .portfolio-cover{aspect-ratio:4/3!important;height:auto!important;overflow:hidden}
+#portfolio-grid .portfolio-cover img,#portfolio-grid .portfolio-cover video,#portfolio-grid .portfolio-card.pf-hero .portfolio-cover video{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important}
+#portfolio-grid .portfolio-card.pf-hero h3{font-size:clamp(22px,2.2vw,32px)!important}
+@media(max-width:700px){#portfolio-grid.portfolio-grid{grid-template-columns:1fr;gap:14px}}
+/* ===== Motion y video ===== */
+.mv-anchor{display:block;position:relative;top:-160px}
+.mv-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 26px}
+.mv-chips button{font:700 14px/1 'League Spartan',Arial,sans-serif;color:#f2f2f4;background:transparent;border:1px solid #ffffff33;border-radius:99px;padding:10px 18px;cursor:pointer;transition:background .3s,border-color .3s}
+.mv-chips button:hover{border-color:var(--pk)}.mv-chips button.on{background:#f4f4f6;color:#0a0a0a;border-color:#f4f4f6}
+.mv-group{margin-bottom:46px}
+.mv-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mv-grid3 .mvx{margin:0}
+.mv-grid3 .mvx-frame{aspect-ratio:4/5!important;height:auto!important;overflow:hidden;border-radius:16px;background:#000}
+.mv-grid3 .mvx-frame video,.mv-grid3 .mvx-frame img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}
+.mv-grid3 .mvx-blend .mvx-frame video{object-fit:contain!important}
+.mv-series{display:block;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit}
+.mv-series .mvx-frame{position:relative;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mv-series:hover .mvx-frame{transform:translateY(-6px)}
+.mv-series .mvx-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#000a)}
+.mv-badge{position:absolute;left:14px;top:14px;z-index:2;background:var(--pk);color:#fff;font:800 12px/1 'League Spartan',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:99px}
+.mv-play{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;color:#0a0a0a;display:grid;place-items:center;font-size:20px;padding-left:4px;box-shadow:0 10px 30px #000a}
+.mv-series figcaption h3,.mv-grid3 figcaption h3{margin:12px 0 4px}
+@media(max-width:700px){.mv-grid3{grid-template-columns:1fr 1fr;gap:12px}.mv-grid3>.mv-series{grid-column:1/-1}.mv-grid3>.mv-series .mvx-frame{aspect-ratio:16/10!important}}
+/* ventanas: serie y afiches */
+.sd-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding:6px 30px 34px}
+.sd-row .mvx{margin:0}.sd-row .mvx-frame{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}.sd-row video{width:100%;height:100%;object-fit:cover}
+.sd-row figcaption h3{font-size:15px;margin:8px 0 2px}.sd-row figcaption p{display:none}
+.af-dialog .ari-posters{padding:0 0 30px!important;margin:0!important;min-height:0!important}
+.af-dialog .section-top{flex-direction:row-reverse;justify-content:space-between;align-items:flex-start}
+.af-dialog .section-top h2{font:800 clamp(28px,3vw,44px)/1 'League Spartan',Arial,sans-serif;margin:6px 0 8px}
+@media(max-width:700px){.sd-row{grid-template-columns:1fr 1fr;padding:6px 16px 24px}}
+/* ===== IA en tres bloques ===== */
+.ai-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.ai-card{display:block;background:#141416;border:1px solid #ffffff14;border-radius:16px;padding:18px 18px 16px;color:inherit;text-decoration:none}
+.ai-card h4{font:800 18px/1.1 'League Spartan',Arial,sans-serif;color:#fff;margin:6px 0 6px}
+.ai-card p{color:#b9b9c2;font-size:14.5px;line-height:1.45;margin:0 0 12px}
+.ai-n{font:800 12px/1 'League Spartan',Arial,sans-serif;color:var(--pk);letter-spacing:.1em}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px}.ai-chips span{font:700 12.5px/1 'League Spartan',Arial,sans-serif;color:#ffb3dc;border:1px solid #ff2fa055;border-radius:99px;padding:6px 10px}
+.ai-case{grid-column:1/-1;display:grid;grid-template-columns:200px 1fr;gap:6px 18px;align-items:start;transition:border-color .3s}
+.ai-case:hover{border-color:var(--pk)}
+.ai-case .ai-n,.ai-case h4{grid-column:2}.ai-case img{grid-row:1/4;grid-column:1;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:1px solid #ffffff1f}
+.ai-case p{grid-column:2;margin:0}
+@media(max-width:700px){.ai-cards{grid-template-columns:1fr}.ai-case{grid-template-columns:1fr}.ai-case img,.ai-case .ai-n,.ai-case h4,.ai-case p{grid-column:1;grid-row:auto}}
+.ct-btns{display:flex;gap:10px;flex-wrap:wrap}
+.lgd-item.has-case{cursor:pointer}.lgd-go{background:none;border:0;font:inherit;font-weight:800;color:var(--pk);cursor:pointer;margin-left:auto}
+.lgd-top{display:flex!important;flex-direction:row!important;justify-content:space-between!important}
+.lgd-top>div{order:1;min-width:0}.lgd-top>.lgd-close{order:2;margin-left:auto}
+.af-dialog .section-top{flex-direction:row!important}
+/* las ventanas nuevas no heredan el estilo de botón de las ventanas viejas */
+.logos-dialog button{position:static;z-index:auto}
+.logos-dialog .lgd-close{position:static!important;width:48px!important;height:48px!important;border-radius:50%!important;background:#0b0b0d!important;border:1px solid #ffffff44!important;color:#fff}
+.logos-dialog .lgd-go{width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:none!important;padding:0}
+.af-dialog .cf-card{position:absolute!important;width:min(320px,58vw)!important;height:auto!important;border-radius:4px!important;border:0!important;background:#141414!important;z-index:auto}
+.af-dialog .cf-ui button{position:static!important;width:48px!important;height:48px!important;background:transparent!important;border:1px solid #ffffff55!important;color:#f6f6f2}
+.af-dialog .cf-ui button:hover{background:#d9dae0!important;color:#080808}
+.af-dialog .section-top{padding:26px 30px 10px}
+.cmi-ts{text-align:left;font:inherit;color:inherit;cursor:pointer;padding:0}
+.cmi-ts .cmi-media img{width:100%;height:100%;object-fit:cover;display:block}
+.af-dialog .cf-stage{height:clamp(360px,56vh,520px)!important}
+@media(max-width:700px){.af-dialog .section-top h2,.logos-dialog .lgd-top h2{font-size:28px!important}.logos-dialog .lgd-sub{font-size:14.5px}.af-dialog .section-top{padding:20px 16px 8px}}
+@media(max-width:760px){.rubro-tabs{grid-template-columns:repeat(3,1fr)!important;gap:6px}.rubro-tabs button{font-size:12px;padding:8px 6px;flex-direction:column;gap:4px;text-align:center;justify-content:center}.rubro-tabs button i{width:20px;height:20px;font-size:9px}}
+@media(min-width:761px) and (max-width:1100px){.rubro-tabs{grid-template-columns:repeat(3,1fr)!important}}

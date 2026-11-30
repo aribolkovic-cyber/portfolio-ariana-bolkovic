@@ -19,28 +19,16 @@ var dlg=document.createElement('dialog');dlg.id='logos-dialog';dlg.className='lo
 dlg.innerHTML='<div class="lgd-top"><div><p class="eyebrow">DISEÑO GRÁFICO E IDENTIDAD</p><h2 id="lgd-title">Selección de logotipos</h2><p class="lgd-sub">Identidades desarrolladas entre 2024 y 2026 en el ámbito académico, personal y para clientes. Cada logo en su versión plana; si tiene caso completo, podés abrirlo.</p></div><button type="button" class="lgd-close" aria-label="Cerrar">×</button></div><div class="lgd-grid"></div>';
 document.body.appendChild(dlg);
 var g=dlg.querySelector('.lgd-grid');
-LOGOS.forEach(function(L){var f=document.createElement('figure');f.className='lgd-item';
-  f.innerHTML='<img src="'+L.src+'" alt="Logo de '+L.name+'" loading="lazy"><figcaption><b>'+L.name+'</b><span>'+L.r+'</span>'+((L.href||L.slug)?'<a href="'+(L.href||'#trabajos')+'" class="lgd-go">Ver caso <span class="ico ico-ne" aria-hidden="true"></span></a>':'')+'</figcaption>';
-  var go=f.querySelector('.lgd-go');if(go)go.addEventListener('click',function(e){dlg.close();if(L.slug){e.preventDefault();var i=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug===L.slug});if(i>=0)setTimeout(function(){openPortfolio(i)},80)}},true);
+LOGOS.forEach(function(L){var f=document.createElement('figure');f.className='lgd-item';var has=!!(L.href||L.slug);
+  f.innerHTML='<img src="'+L.src+'" alt="Logo de '+L.name+'" loading="lazy"><figcaption><b>'+L.name+'</b><span>'+L.r+'</span>'+(has?'<button type="button" class="lgd-go">Ver caso <span class="ico ico-ne" aria-hidden="true"></span></button>':'')+'</figcaption>';
+  if(has){f.classList.add('has-case');f.addEventListener('click',function(){
+    dlg.__abByBack=true;window.__abReuseEntry=!!L.slug;dlg.close();
+    if(L.slug){var i=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug===L.slug});if(i>=0)openPortfolio(i);else window.__abReuseEntry=false}
+    else{try{history.replaceState(null,'',L.href)}catch(_){}if(window.abGo)abGo(L.href);else location.hash=L.href}})}
   g.appendChild(f)});
 dlg.querySelector('.lgd-close').onclick=function(){dlg.close()};
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-window.abOpenLogos=function(){var w=document.getElementById('logotipos');if(w){window.abTab&&abTab('diseno');w.scrollIntoView({behavior:'smooth',block:'start'})}else{dlg.showModal();dlg.scrollTop=0}};
-var dp=document.querySelector('.rubro-panel[data-panel="diseno"]');
-if(dp){var wall=document.createElement('div');wall.className='logo-wall';wall.id='logotipos';
-  wall.innerHTML='<div class="lw-head"><p class="eyebrow">DISEÑO GRÁFICO · IDENTIDAD</p><h3 class="lw-title">Logofolio</h3><p class="lw-sub">Identidades que diseñé entre 2024 y 2026, en su versión plana. Las que tienen caso completo se abren con un clic.</p></div><div class="lw-grid"></div>';
-  var lg=wall.querySelector('.lw-grid');
-  LOGOS.forEach(function(L,i){var has=!!(L.href||L.slug),el=document.createElement(has?'a':'figure');el.className='lw-item'+(has?' has-case':'');el.style.setProperty('--i',i);
-    if(has){el.href=L.href||'#trabajos';el.setAttribute('aria-label','Ver caso: '+L.name)}
-    el.innerHTML='<div class="lw-img"><img src="'+L.src+'" alt="Logo de '+L.name+'" loading="lazy"></div><div class="lw-cap"><b>'+L.name+'</b><span>'+L.r+'</span>'+(has?'<i class="lw-go">Ver caso ↗</i>':'')+'</div>';
-    if(L.slug)el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var k=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug===L.slug});if(k>=0)openPortfolio(k)},true);
-    lg.appendChild(el)});
-  dp.appendChild(wall);
-  var iol=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lw-in');iol.unobserve(e.target)}})},{threshold:.15});
-  [].forEach.call(lg.children,function(c){iol.observe(c)});
-  lg.addEventListener('pointermove',function(e){var it=e.target.closest&&e.target.closest('.lw-item');if(!it||off())return;var r=it.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    it.style.setProperty('--rx',(-y*8)+'deg');it.style.setProperty('--ry',(x*10)+'deg');it.style.setProperty('--mx',(x+.5)*100+'%')});
-  lg.addEventListener('pointerout',function(e){var it=e.target.closest&&e.target.closest('.lw-item');if(it&&!it.contains(e.relatedTarget)){it.style.removeProperty('--rx');it.style.removeProperty('--ry')}})}
+window.abOpenLogos=function(){dlg.showModal();dlg.scrollTop=0};
 
 /* ---------- Scroll garantizado dentro de cualquier ventana abierta ---------- */
 function openDlg(){var o=[].slice.call(document.querySelectorAll('dialog[open]'));return o[o.length-1]||null}
@@ -51,7 +39,7 @@ addEventListener('wheel',function(e){var d=openDlg();if(!d||e.ctrlKey)return;
 addEventListener('keydown',function(e){var d=openDlg();if(!d)return;var sc=scroller(d),m={ArrowDown:60,ArrowUp:-60,PageDown:sc.clientHeight*.9,PageUp:-sc.clientHeight*.9,' ':sc.clientHeight*.9,Home:-1e9,End:1e9}[e.key];
   if(m===undefined||/INPUT|TEXTAREA|VIDEO/.test((e.target||{}).tagName||''))return;e.preventDefault();sc.scrollBy({top:m,behavior:'smooth'})},true);
 var DSTACK=[];window.__abDlgStack=DSTACK;var skipPop=0;
-function onDlg(d){var i=DSTACK.indexOf(d);if(d.open){if(i<0){DSTACK.push(d);try{history.pushState({abDlg:DSTACK.length},'',location.href)}catch(_){}}}
+function onDlg(d){var i=DSTACK.indexOf(d);if(d.open){if(i<0){DSTACK.push(d);if(window.__abReuseEntry){window.__abReuseEntry=false}else{try{history.pushState({abDlg:DSTACK.length},'',location.href)}catch(_){}}}}
   else if(i>=0){DSTACK.splice(i,1);if(d.__abByBack){d.__abByBack=false}else if(history.state&&history.state.abDlg){skipPop++;history.back()}}}
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.target.tagName==='DIALOG')onDlg(m.target)})}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['open']});
 document.querySelectorAll('dialog[open]').forEach(onDlg);
