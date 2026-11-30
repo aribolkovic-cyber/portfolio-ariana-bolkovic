@@ -29,11 +29,11 @@ addEventListener('popstate',function(){go(location.hash,true)});
 if(location.hash)addEventListener('load',function(){go(location.hash,true)});
 
 /* ---------- Trabajos: portadas prolijas + animación al filtrar ---------- */
-var COVERS={'portada-cd-enemies-to-lovers':'assets/cover-enemies.webp','redes-sociales':'assets/cover-tsactive.webp','diseno-uxui':'assets/cover-futbol.webp','valentino-pefume-personal-proyect':'assets/cover-valentino.webp','infografia-futurista':'assets/cover-futurista.webp','branding-volare-1':'assets/cover-volare.webp','infografia-emocianal':'assets/cover-emocional.webp','bella-epoca-web':'assets/cover-bella-web.webp'};
+var COVERS={'portada-cd-enemies-to-lovers':'assets/cover-enemies.webp','redes-sociales':'assets/cover-tsactive.webp','diseno-uxui':'assets/cover-futbol.webp','valentino-pefume-personal-proyect':'assets/cover-valentino.webp','infografia-futurista':'assets/cover-futurista.webp','branding-volare-1':'assets/cover-volare-card.jpg','infografia-emocianal':'assets/cover-emocional.webp','bella-epoca-web':'assets/cover-bella-web.webp'};
 if(window.PORTFOLIO_PROJECTS||typeof PORTFOLIO_PROJECTS!=='undefined'){var TAGS={'portada-cd-enemies-to-lovers':['Video y motion'],'branding-volare-1':['Video y motion'],'blur-heladeria':['Video y motion']};PORTFOLIO_PROJECTS.forEach(function(p){if(COVERS[p.slug])p.cover=COVERS[p.slug];if(TAGS[p.slug])p.tags=TAGS[p.slug];if(p.slug==='branding-volare-1')p.title='VOLARE'});}
 var grid=document.getElementById('portfolio-grid');
 function stagger(){if(!grid)return;[].forEach.call(grid.children,function(c,i){c.style.setProperty('--i',i);c.style.setProperty('--r',(i%2?1.5:-1.5)+'deg');
-  var h=c.querySelector('h3');if(h&&h.textContent.trim()==='VOLARE'&&!c.querySelector('video')){var im=c.querySelector('.portfolio-cover img');if(im){var v=document.createElement('video');v.className='pf-cover-video auto-cover';v.src='assets/volare-logo-animado.mp4';v.poster='assets/volare-logo-animado.jpg';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('aria-hidden','true');v.preload='metadata';if(!off()){v.autoplay=true}im.replaceWith(v)}}})}
+  var h=c.querySelector('h3');if(false){var im=c.querySelector('.portfolio-cover img');if(im){var v=document.createElement('video');v.className='pf-cover-video auto-cover';v.src='assets/volare-logo-animado.mp4';v.poster='assets/volare-logo-animado.jpg';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('aria-hidden','true');v.preload='metadata';if(!off()){v.autoplay=true}im.replaceWith(v)}}})}
 if(grid){new MutationObserver(stagger).observe(grid,{childList:true});try{renderPortfolio('Todos')}catch(e){}stagger()}
 document.querySelectorAll('.portfolio-filters button').forEach(function(b){b.addEventListener('click',function(){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')})});
 
@@ -142,4 +142,14 @@ function burst(x,y){var G=['✦','✧','●','✦','★'];
     s.animate([{transform:'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale(.3) rotate(0deg)',opacity:1},{transform:'translate('+(x+Math.cos(a)*d)+'px,'+(y+Math.sin(a)*d)+'px) translate(-50%,-50%) scale(1) rotate('+(Math.random()*180)+'deg)',opacity:0}],{duration:650+Math.random()*250,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=function(){this.effect.target.remove()}}
   var r=document.createElement('div');r.className='cur-trail';r.style.cssText+='width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid #ff3ea5;background:transparent';document.body.appendChild(r);
   r.animate([{transform:'translate('+x+'px,'+y+'px) scale(1)',opacity:1},{transform:'translate('+x+'px,'+y+'px) scale(7)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=function(){r.remove()}}
+})();
+
+/* ---------- Rubros: las fotos de cada rubro van pasando y Diseño gráfico abre Trabajos filtrado ---------- */
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.rb-card'));if(!cards.length)return;
+cards.forEach(function(c,ci){var ims=[].slice.call(c.querySelectorAll('.rb-media img'));if(ims.length<2)return;var k=0;
+  setInterval(function(){if(document.documentElement.classList.contains('motion-off'))return;var r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on')},2200+ci*250)});
+window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-filter-go]');if(!a)return;(function(){var f=a.dataset.filterGo;
+  setTimeout(function(){var b=[].slice.call(document.querySelectorAll('.portfolio-filters button')).find(function(x){return x.textContent.trim()===f});if(b)b.click()},250)})()},true);
 })();

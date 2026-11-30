@@ -450,3 +450,37 @@ html[data-view="about"] .cta-hire{display:none}
 .cur-label.on{opacity:1}
 .cur-spark{position:fixed;left:0;top:0;pointer-events:none;z-index:99998;font:700 18px/1 sans-serif;color:var(--pink,#ff3ea5)}
 .cur-trail{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;z-index:99997}
+/* botón «Trabajemos juntos» pegado al menú en cualquier ancho */
+.ab-header .hire-open{margin-left:auto}
+.ab-header .hire-btn{margin-left:auto;margin-right:-8px}
+.ab-header .hire-open+.hire-btn{margin-left:0}
+/* ---------- Rubros ---------- */
+.rb{padding:clamp(70px,9vw,130px) 5vw}
+.rb-head{max-width:760px;margin:0 0 clamp(30px,4vw,54px)}
+.rb-head h2.xtitle{display:flex;flex-direction:column;align-items:flex-start;margin:6px 0 16px}
+.rb-head h2 .x-top{font:800 clamp(44px,6vw,92px)/.9 'League Spartan',Arial,sans-serif;letter-spacing:-.04em;color:#f4f4f6}
+.rb-head h2 .x-script{font:400 clamp(54px,7.2vw,110px)/.8 'Alex Brush',cursive!important;color:var(--pink,#ff3ea5);margin:-.28em 0 0 2.2em;transform:rotate(-6deg)}
+.rb-head p{color:#c3c4ca;font-size:18px;line-height:1.6;margin:0}
+.rb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.rb-card{position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:26px;overflow:hidden;text-decoration:none;color:#f4f4f6;border:1px solid rgba(255,255,255,.1);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.rb-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -20px rgba(255,62,165,.45)}
+.rb-pink{background:linear-gradient(160deg,#ff3ea5 0%,#7a1450 100%)}
+.rb-lime{background:linear-gradient(160deg,#b7cd20 0%,#3e4a05 100%)}
+.rb-blue{background:linear-gradient(160deg,#2b5fae 0%,#0c1d3e 100%)}
+.rb-ink{background:linear-gradient(160deg,#2a2232 0%,#09080b 100%)}
+.rb-media{position:relative;aspect-ratio:16/10;margin:14px 14px 0;border-radius:18px;overflow:hidden;background:#000}
+.rb-media img,.rb-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 4s ease-out}
+.rb-media img.on,.rb-media video{opacity:1;transform:scale(1)}
+.rb-card:hover .rb-media img.on{transform:scale(1.05)}
+.rb-play::after{content:"▶";position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:rgba(255,255,255,.9);color:#0a0a0a;display:grid;place-items:center;font-size:22px;padding-left:4px;box-sizing:border-box;transition:transform .35s}
+.rb-card:hover .rb-play::after{transform:scale(1.12)}
+.rb-body{padding:22px 26px 28px;display:flex;flex-direction:column;gap:10px}
+.rb-num{font:800 13px/1 'League Spartan',Arial,sans-serif;letter-spacing:.2em;opacity:.75}
+.rb-body h3.xtitle{display:flex;flex-direction:column;align-items:flex-start;margin:0}
+.rb-body h3 .x-top{font:800 clamp(34px,3.6vw,56px)/.9 'League Spartan',Arial,sans-serif;letter-spacing:-.03em}
+.rb-body h3 .x-script{font:400 clamp(44px,4.6vw,72px)/.8 'Alex Brush',cursive!important;margin:-.25em 0 0 1.4em;transform:rotate(-6deg);color:#0a0a0a}
+.rb-ink .rb-body h3 .x-script,.rb-blue .rb-body h3 .x-script{color:var(--pink,#ff3ea5)}
+.rb-lime .rb-body h3 .x-script{color:#ff3ea5}
+.rb-body p{margin:4px 0 0;font-size:16px;line-height:1.5;color:rgba(255,255,255,.88);max-width:40ch}
+.rb-go{margin-top:6px;display:inline-flex;gap:8px;align-items:center;font-weight:800;font-size:15px}
+@media(max-width:760px){.rb-grid{grid-template-columns:1fr}.rb-head h2 .x-script{margin-left:1em}}

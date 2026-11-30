@@ -398,3 +398,12 @@ html:not([data-view="volare"]) .vl-view{display:none!important}
 @media(max-width:1000px){.vl-palette{flex-direction:column;height:auto}.vl-sw{min-height:140px}.vl-sw:hover{flex:1}.vl-sw dl{white-space:normal}}
 @media(max-width:700px){.vl-hero-claim{font-size:30px}.vl-chips li{font-size:12px;padding:6px 10px}.vl-head h3{font-size:36px}.vl-combo span{font-size:64px}.vl-phrase em{font-size:60px}.vl-phrase span{font-size:28px}}
 .vl-hs-native .vl-hs-intro{scroll-snap-align:start}
+/* portada con logo de partículas, centrado */
+.vl-hero-logo{position:relative;display:block;width:min(1000px,92vw)!important;aspect-ratio:1100/266;margin:10px auto 34px!important}
+.vl-hero-canvas{position:absolute;inset:-12% -4%;width:108%;height:124%;cursor:pointer}
+.vl-hero-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.vl-hero-claim{margin-top:0!important}
+.vl-hero{justify-content:center!important;grid-template-columns:minmax(0,1100px)!important}
+.vl-hero-in{text-align:center}
+.vl-hero-canvas{inset:-40% 0!important;width:100%!important;height:180%!important}
+.vl-hero-logo{width:min(760px,86vw)!important}
