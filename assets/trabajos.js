@@ -26,7 +26,7 @@ var W={ // especialidades (para filtrar) y técnicas (etiqueta visible)
  'infografia-emocianal':[[D],'Infografía'],
  'carta-de-menu-velvet-wash':[[D],'Editorial']};
 var ORDER=['branding-volare-1','bioferia','la-bella-epoca','portada-cd-enemies-to-lovers','revista-asiento001-proyecto-experimental','blur-heladeria',
-  'palabras-club-de-lectura','redes-sociales','loom-cherry-blur','valentino-pefume-personal-proyect','afiches','logotipos','infografia-futurista','infografia-emocianal','carta-de-menu-velvet-wash'];
+  'palabras-club-de-lectura','redes-sociales','loom-cherry-blur','valentino-pefume-personal-proyect','afiches','infografia-futurista','infografia-emocianal','carta-de-menu-velvet-wash'];
 var LINKS={'bioferia':{href:'#bioferia',title:'BioFeria Red Viva',cover:'assets/cover-bioferia.webp'},
   'la-bella-epoca':{href:'#la-bella-epoca',title:'La Bella Época',cover:'assets/cover-bella.webp'},
   'logotipos':{href:'#logotipos',title:'Selección de logotipos',cover:'assets/media-115.webp',open:'logos'}};

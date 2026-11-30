@@ -279,3 +279,31 @@ dialog{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action
 }
 @media(max-width:760px){.rubro-tabs button{font-size:12.5px;gap:6px;min-width:0;white-space:normal;line-height:1.1}.rubro-tabs button i{flex:none;width:22px;height:22px}}
 @media(min-width:761px) and (max-width:1100px){.rubro-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rubro-tabs button{font-size:14px;padding:11px 10px 10px 8px;gap:7px}}
+/* ---------- Logofolio dentro de Diseño gráfico ---------- */
+.logo-wall{margin-top:80px;scroll-margin-top:170px}
+.lw-head{max-width:640px;margin-bottom:28px}
+.lw-title{margin:6px 0 10px}
+.lw-title .x-top{font:800 clamp(44px,5.4vw,84px)/.9 'League Spartan',Arial,sans-serif!important;letter-spacing:-.04em;color:#f4f4f6}
+.lw-title .x-script{font:400 clamp(52px,6.6vw,104px)/.8 'Alex Brush',cursive!important;color:var(--pk)!important;margin:-.32em 0 0 1.6em!important;transform:rotate(-6deg);display:block}
+.lw-sub{color:#b9b9c2;margin:0}
+.lw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;perspective:1100px}
+.lw-item{display:block;margin:0;color:inherit;text-decoration:none;border-radius:18px;overflow:hidden;background:#000;border:1px solid #ffffff14;position:relative;
+  opacity:0;transform:translateY(40px) scale(.96);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;transition-delay:calc(var(--i)%2*.08s)}
+.lw-item.lw-in{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.lw-item.lw-in:hover{border-color:var(--pk);box-shadow:0 24px 50px -20px #ff2fa066;transition:transform .15s,border-color .35s,box-shadow .35s}
+.lw-img{position:relative;overflow:hidden}
+.lw-img img{display:block;width:100%;aspect-ratio:1200/564;object-fit:contain;background:#000;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lw-item:hover .lw-img img{transform:scale(1.04)}
+.lw-img::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff2e 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s}
+.lw-item:hover .lw-img::after{transform:translateX(120%)}
+.lw-cap{display:flex;gap:10px;align-items:baseline;padding:13px 18px;font:500 14px/1.2 'League Spartan',Arial,sans-serif;color:#b9b9c2;border-top:1px solid #ffffff10}
+.lw-cap b{color:#fff;font-weight:800;font-size:16px}
+.lw-go{margin-left:auto;font-style:normal;color:var(--pk);font-weight:800}
+@media(max-width:700px){.lw-grid{grid-template-columns:1fr;gap:12px}.logo-wall{margin-top:56px}}
+.motion-off .lw-item{opacity:1;transform:none}
+/* ---------- Tipografías de la marca en todo el sitio ---------- */
+@font-face{font-family:'Alex Brush';src:url(fonts/AlexBrush-Regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'League Spartan';src:url(fonts/LeagueSpartan-Bold.otf) format('opentype');font-weight:700;font-style:normal;font-display:swap}
+body,p,li,.me-copy p,.ct-card p,.work-intro,.cmx-lead,.mgx-head p,.portfolio-card>p,.bf-cols a,.bf-cols p{font-family:'League Spartan',Arial,sans-serif}
+.stk-file,.stk-note{font-family:'League Spartan',Arial,sans-serif!important}
+.work-title .x-script{margin-top:-.16em!important}
