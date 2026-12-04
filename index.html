@@ -875,7 +875,7 @@ html,body{overflow-x:clip}.pin-spacer{max-width:100%}
 
   var _open=window.openPortfolio;
   if(_open){window.openPortfolio=function(i){_open(i);var p=PORTFOLIO_PROJECTS[i],a=document.querySelector('#project-source');if(a)a.style.display=p&&p.source?'':'none'}}
-  function openP(i){if(window.openPortfolio)window.openPortfolio(i)}
+  function openP(i){if(typeof i==='string')i=PORTFOLIO_PROJECTS.findIndex(function(x){return x.slug===i});if(i>=0&&window.openPortfolio)window.openPortfolio(i)}
 
   // ---------- Portada: video del logo (arma una vez, después repite desde el logo armado) ----------
   var hv=document.querySelector('.ari-hero-video video');
@@ -889,7 +889,7 @@ html,body{overflow-x:clip}.pin-spacer{max-width:100%}
   if(grid){var more=document.createElement('button');more.type='button';more.className='ari-more';var setTxt=function(){var n=grid.children.length;more.style.display=n>9?'':'none';more.innerHTML=grid.classList.contains('ari-collapsed')?'Ver todos los proyectos ('+n+') <span class="ico ico-down" aria-hidden="true"></span>':'Ver menos <span class="ico ico-up" aria-hidden="true"></span>'};more.onclick=function(){grid.classList.toggle('ari-collapsed');setTxt();if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},50)};grid.after(more);new MutationObserver(setTxt).observe(grid,{childList:true});setTxt()}
 
   // ---------- Pósters ----------
-  var POSTERS=[{"src": "assets/senalador-reading-is-cool.webp", "t": "Reading Is Cool · Señalador", "p": 2, "fit": "contain"}, {"src": "assets/poster-under-construction.webp", "t": "Under Construction", "p": 1, "fit": "contain"}, {"src": "assets/poster-and-death-never-found-me.webp", "t": "And Death Never Found Me", "p": 0, "fit": "contain"}, {"src": "assets/media-090.webp", "t": "Infografía emocional", "p": 7, "fit": "contain"}, {"src": "assets/cover-futurista.webp", "t": "Infografía futurista", "p": 8, "fit": "contain"}];
+  var POSTERS=[{"src": "assets/senalador-reading-is-cool.webp", "t": "Reading Is Cool · Señalador", "p": 2, "fit": "contain"}, {"src": "assets/poster-under-construction.webp", "t": "Under Construction", "p": 1, "fit": "contain"}, {"src": "assets/poster-and-death-never-found-me.webp", "t": "And Death Never Found Me", "p": 0, "fit": "contain"}, {"src": "assets/media-090.webp", "t": "Infografía emocional", "p": 7, "fit": "contain"}, {"src": "assets/poster-deshora.webp", "t": "DESHORA · Frente del packaging", "p": "deshora", "fit": "contain"}];
   var cf=document.querySelector('.cf');
   if(cf){
     var stage=cf.querySelector('.cf-stage'),cards=[],act=0,n=POSTERS.length,hover=false,inView=false,dragged=false,sx=null;
