@@ -62,7 +62,7 @@ if(more)more.addEventListener('click',function(){showAll=true;render()});
 render();
 
 /* Destacados: vista inicial que mezcla diseño, contenido y video */
-var FEAT=['deshora','bioferia','la-bella-epoca','branding-volare-1','portada-cd-enemies-to-lovers','blur-heladeria'];
+var FEAT=['deshora','palabras-club-de-lectura','la-bella-epoca','branding-volare-1','portada-cd-enemies-to-lovers','loom-cherry-blur'];
 var fg=document.getElementById('featured-grid');
 if(fg){FEAT.forEach(function(s){var c=card(s,true);if(c)fg.append(c)})}
 
