@@ -1,0 +1,42 @@
+/* Orden de los casos: desplegables "Ver proceso y concepto" y "Ver más aplicaciones" */
+.ab-proc{margin:34px 40px 10px;border:1px solid #ffffff24;border-radius:18px;background:#ffffff06;overflow:hidden}
+.ab-proc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font:700 16px/1.3 'League Spartan',Arial,sans-serif;color:#f6f6f2;letter-spacing:.01em}
+.ab-proc>summary::-webkit-details-marker{display:none}
+.ab-proc>summary i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ff0090;color:#080808;font-style:normal;font-weight:800;font-size:20px;transition:transform .2s}
+.ab-proc[open]>summary i{transform:rotate(45deg)}
+.ab-proc>summary:hover span{color:#ff0090}
+.ab-proc>summary:focus-visible{outline:3px solid #ff0090;outline-offset:-3px;border-radius:18px}
+.ab-proc-in{padding:0 0 6px}
+.ab-proc-lead{margin:0 22px 18px;font-size:17px;line-height:1.55;color:#dcdcdc;max-width:760px}
+.ab-proc .cp{margin:0}
+.ab-proc .cp-panel{min-height:0!important}
+.ab-proc .cp-sticky .cp-panel{position:relative!important;top:auto!important}
+.ab-more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:0 22px 16px}
+.ab-more-grid figure{margin:0}
+.ab-more-grid img{width:100%;height:auto;display:block;border-radius:12px}
+/* LOOM: la lata en 360 como pieza principal */
+#project-dialog .ab-lead-media{margin:0 40px 22px}
+#project-dialog .ab-lead-media video{display:block;width:100%;height:auto;max-height:calc(100svh - 230px);object-fit:contain;background:#000;border-radius:16px;border:1px solid #ffffff24}
+#project-dialog .ab-lead-media figcaption{margin-top:10px;font-size:14px;color:#bdbdbd}
+/* páginas propias */
+#bioferia .ab-proc,#la-bella-epoca .ab-proc{margin-left:0;margin-right:0}
+.ab-proc-tight{margin-top:22px!important}
+.ab-bv-ident{padding-top:10px}
+.ab-vl-proc{padding-top:20px;padding-bottom:20px}
+.ab-vl-proc .ab-proc{margin:0 auto;max-width:1200px}
+.ab-proc-vl .vl-sec{padding-top:40px}
+.ab-hide{display:none!important}
+.ab-more-btn{display:block;margin:26px auto 0;padding:12px 22px;border-radius:999px;border:1px solid #ff0090;background:transparent;color:#ff0090;font:700 15px/1.2 'League Spartan',Arial,sans-serif;cursor:pointer}
+.ab-more-btn:hover,.ab-more-btn:focus-visible{background:#ff0090;color:#080808}
+.ab-more-hs{flex:none;align-self:center;margin:0 60px 0 30px}
+/* Destacados */
+.featured-note{margin:18px 0 0;color:#bdbdbd;font-size:15px}
+@media(max-width:900px){
+  .ab-proc,#project-dialog .ab-lead-media{margin-left:22px;margin-right:22px}
+  #bioferia .ab-proc,#la-bella-epoca .ab-proc{margin-left:0;margin-right:0}
+}
+@media(max-width:600px){
+  .ab-proc,#project-dialog .ab-lead-media{margin-left:14px;margin-right:14px}
+  .ab-proc>summary{padding:16px;font-size:15px}
+  .ab-more-grid{padding:0 14px 14px;grid-template-columns:1fr 1fr;gap:10px}
+}

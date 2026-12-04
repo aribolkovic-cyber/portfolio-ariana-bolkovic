@@ -10,6 +10,7 @@ if(!PORTFOLIO_PROJECTS.some(function(p){return p.slug==='afiches'})){
     images:[{src:'assets/poster-and-death-never-found-me.webp',alt:'Afiche «And Death Never Found Me»'},{src:'assets/poster-under-construction.webp',alt:'Afiche «Under Construction»'},{src:'assets/senalador-reading-is-cool.webp',alt:'Señalador «Reading Is Cool»'}],embeds:[]});
 }
 var W={ // especialidades (para filtrar) y técnicas (etiqueta visible)
+ 'deshora':[[D,C,M],'Identidad visual · Packaging · Video con IA'],
  'branding-volare-1':[[D,M],'Identidad visual · Motion · Video'],
  'bioferia':[[D,C,M],'Campaña · Contenido para redes · Motion'],
  'la-bella-epoca':[[C,D],'Branding · Community management · Web'],
@@ -25,23 +26,27 @@ var W={ // especialidades (para filtrar) y técnicas (etiqueta visible)
  'infografia-futurista':[[D],'Infografía'],
  'infografia-emocianal':[[D],'Infografía'],
  'carta-de-menu-velvet-wash':[[D],'Editorial']};
-var ORDER=['branding-volare-1','bioferia','la-bella-epoca','portada-cd-enemies-to-lovers','revista-asiento001-proyecto-experimental','blur-heladeria',
-  'palabras-club-de-lectura','redes-sociales','loom-cherry-blur','valentino-pefume-personal-proyect','carta-de-menu-velvet-wash'];
-var LINKS={'bioferia':{href:'#bioferia',title:'BioFeria Red Viva',cover:'assets/cover-bioferia.webp'},
-  'la-bella-epoca':{href:'#la-bella-epoca',title:'La Bella Época',cover:'assets/cover-bella.webp'},
+/* principales primero; Asiento001, Valentino y Velvet Wash quedan al final */
+var ORDER=['deshora','branding-volare-1','la-bella-epoca','portada-cd-enemies-to-lovers','blur-heladeria','palabras-club-de-lectura','loom-cherry-blur',
+  'bioferia','redes-sociales','revista-asiento001-proyecto-experimental','valentino-pefume-personal-proyect','carta-de-menu-velvet-wash'];
+var LINKS={'bioferia':{href:'#bioferia',title:'BioFeria Red Viva',cover:'assets/cover-bioferia-2.webp'},
+  'la-bella-epoca':{href:'#la-bella-epoca',title:'La Bella Época',cover:'assets/cover-bella-2.webp'},
   'logotipos':{href:'#logotipos',title:'Selección de logotipos',cover:'assets/media-115.webp',open:'logos'},
   'afiches':{href:'#afiches',title:'Afiches y experimentación',cover:'assets/poster-under-construction.webp',open:'afiches'}};
-var INITIAL=6,showAll=false,current=D;
+var INITIAL=8,showAll=false,current=D;
 var grid=document.getElementById('portfolio-grid'),filters=document.querySelector('.portfolio-filters'),more=document.querySelector('.pf-more'),cnt=document.querySelector('.projects-live-count');
-function card(slug){var w=W[slug];
+// portadas que anticipan el contenido: vistas previas cortas, sin sonido, con imagen de respaldo
+var PREVIEW={'loom-cherry-blur':['assets/loom-360-preview.mp4','assets/loom-360-poster.jpg']};
+function card(slug,plain){var w=W[slug];
   if(LINKS[slug]){var L=LINKS[slug],a=document.createElement(L.open?'button':'a');if(L.open)a.type='button';else a.href=L.href;a.className='portfolio-card';
-    a.innerHTML='<div class="portfolio-cover"><img loading="lazy" alt="'+L.title+'" src="'+L.cover+'"><span class="cover-arrow" aria-hidden="true"><span class="ico ico-ne" aria-hidden="true"></span></span></div><div class="portfolio-card-line"><h3>'+L.title+'</h3></div><p>'+w[1]+'</p>';
+    a.innerHTML='<div class="portfolio-cover"><img loading="lazy" alt="'+L.title+'" src="'+(plain&&L.featCover||L.cover)+'"><span class="cover-arrow" aria-hidden="true"><span class="ico ico-ne" aria-hidden="true"></span></span></div><div class="portfolio-card-line"><h3>'+L.title+'</h3></div><p>'+w[1]+'</p>';
     a.addEventListener('click',function(){var f=L.open==='logos'?window.abOpenLogos:window.abOpenAfiches;f&&f()});
     return a}
   var i=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug===slug});if(i<0)return null;var p=PORTFOLIO_PROJECTS[i];
   var v=slug==='branding-volare-1'?'assets/volare-teaser.mp4':p.coverVideo,cp=slug==='branding-volare-1'?'assets/volare-teaser.jpg':p.cover;
   if(slug==='portada-cd-enemies-to-lovers'){v='assets/enemies-cover.mp4';cp='assets/enemies-cover.jpg'}
-  var b=document.createElement('button');b.type='button';b.className='portfolio-card'+(slug==='branding-volare-1'?' pf-hero':'');b.setAttribute('aria-label','Ver proyecto: '+p.title);
+  if(PREVIEW[slug]){v=PREVIEW[slug][0];cp=PREVIEW[slug][1]}
+  var b=document.createElement('button');b.type='button';b.className='portfolio-card'+(slug==='branding-volare-1'&&!plain?' pf-hero':'');b.setAttribute('aria-label','Ver proyecto: '+p.title);
   b.innerHTML='<div class="portfolio-cover">'+(v?'<video class="cover-video" src="'+v+'" poster="'+cp+'" muted loop playsinline autoplay preload="metadata"></video>':'<img loading="lazy" alt="'+p.title+'" src="'+cp+'">')+'<span class="cover-arrow" aria-hidden="true"><span class="ico ico-ne" aria-hidden="true"></span></span></div><div class="portfolio-card-line"><h3>'+p.title+'</h3></div><p>'+w[1]+'</p>';
   b.onclick=function(){openPortfolio(i)};return b}
 function render(cat){current=cat||current;grid.replaceChildren();
@@ -56,6 +61,11 @@ if(filters)filters.style.display='none';if(cnt)cnt.style.display='none';
 if(more)more.addEventListener('click',function(){showAll=true;render()});
 render();
 
+/* Destacados: vista inicial que mezcla diseño, contenido y video */
+var FEAT=['deshora','bioferia','la-bella-epoca','branding-volare-1','portada-cd-enemies-to-lovers','blur-heladeria'];
+var fg=document.getElementById('featured-grid');
+if(fg){FEAT.forEach(function(s){var c=card(s,true);if(c)fg.append(c)})}
+
 /* pestañas de rubros (las mismas secciones del menú de tres barritas) */
 var tabs=[].slice.call(document.querySelectorAll('.rubro-tabs [data-rubro]')),panels=[].slice.call(document.querySelectorAll('.rubro-panel'));
 function tab(k,focusTop){tabs.forEach(function(t){var on=t.dataset.rubro===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',String(on))});
@@ -64,7 +74,7 @@ function tab(k,focusTop){tabs.forEach(function(t){var on=t.dataset.rubro===k;t.c
   try{window.dispatchEvent(new Event('resize'));window.ScrollTrigger&&ScrollTrigger.refresh()}catch(e){}
   if(focusTop){var bar=document.querySelector('.rubro-tabs');var y=bar.getBoundingClientRect().top+scrollY-90;if(Math.abs(bar.getBoundingClientRect().top-90)>40)window.scrollTo({top:y,behavior:'smooth'})}}
 window.abTab=function(k){tab(k,false)};
-tabs.forEach(function(t){t.addEventListener('click',function(){tab(t.dataset.rubro,true);var h={cm:'#community-manager',mv:'#motion-y-video',diseno:'#trabajos'}[t.dataset.rubro];try{history.replaceState(null,'',h)}catch(e){}})});
+tabs.forEach(function(t){t.addEventListener('click',function(){tab(t.dataset.rubro,true);var h={dest:'#trabajos',cm:'#community-manager',mv:'#motion-y-video',diseno:'#diseno-grafico'}[t.dataset.rubro];try{history.replaceState(null,'',h)}catch(e){}})});
 
 /* Contenido y community: sumar T.S Active (redes sociales) */
 var cg=document.querySelector('#community-manager .cmi-grid'),ti=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug==='redes-sociales'});
