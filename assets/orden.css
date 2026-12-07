@@ -40,3 +40,6 @@
   .ab-proc>summary{padding:16px;font-size:15px}
   .ab-more-grid{padding:0 14px 14px;grid-template-columns:1fr 1fr;gap:10px}
 }
+
+/* Sobre mí: la foto arriba, alineada con «Hola, soy Ariana» (el texto es largo y la centraba hacia abajo) */
+.me-grid{align-items:start}
