@@ -30,7 +30,7 @@ var W={ // especialidades (para filtrar) y técnicas (etiqueta visible)
 /* principales primero; Asiento001, Valentino y Velvet Wash quedan al final */
 var ORDER=['deshora','branding-volare-1','la-bella-epoca','portada-cd-enemies-to-lovers','blur-heladeria','palabras-club-de-lectura','loom-cherry-blur',
   'dorth','bioferia','redes-sociales','revista-asiento001-proyecto-experimental','valentino-pefume-personal-proyect','carta-de-menu-velvet-wash'];
-var LINKS={'dorth':{href:'#dorth',title:'Dorth · Passage',cover:'assets/dr-cover.webp'},
+var LINKS={'dorth':{href:'#dorth',title:'Dorth · Passage',cover:'assets/dr-cover.webp',video:'assets/dr-tv-preview.mp4',poster:'assets/dr-tv-preview.jpg'},
   'bioferia':{href:'#bioferia',title:'BioFeria Red Viva',cover:'assets/cover-bioferia-2.webp'},
   'la-bella-epoca':{href:'#la-bella-epoca',title:'La Bella Época',cover:'assets/cover-bella-2.webp'},
   'logotipos':{href:'#logotipos',title:'Selección de logotipos',cover:'assets/media-115.webp',open:'logos'},
@@ -41,7 +41,7 @@ var grid=document.getElementById('portfolio-grid'),filters=document.querySelecto
 var PREVIEW={'loom-cherry-blur':['assets/loom-360-preview.mp4','assets/loom-360-poster.jpg']};
 function card(slug,plain){var w=W[slug];
   if(LINKS[slug]){var L=LINKS[slug],a=document.createElement(L.open?'button':'a');if(L.open)a.type='button';else a.href=L.href;a.className='portfolio-card';
-    a.innerHTML='<div class="portfolio-cover"><img loading="lazy" alt="'+L.title+'" src="'+(plain&&L.featCover||L.cover)+'"><span class="cover-arrow" aria-hidden="true"><span class="ico ico-ne" aria-hidden="true"></span></span></div><div class="portfolio-card-line"><h3>'+L.title+'</h3></div><p>'+w[1]+'</p>';
+    a.innerHTML='<div class="portfolio-cover">'+(L.video?'<video class="cover-video" src="'+L.video+'" poster="'+L.poster+'" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>':'<img loading="lazy" alt="'+L.title+'" src="'+(plain&&L.featCover||L.cover)+'">')+'<span class="cover-arrow" aria-hidden="true"><span class="ico ico-ne" aria-hidden="true"></span></span></div><div class="portfolio-card-line"><h3>'+L.title+'</h3></div><p>'+w[1]+'</p>';
     a.addEventListener('click',function(){if(!L.open)return;var f=L.open==='logos'?window.abOpenLogos:window.abOpenAfiches;f&&f()});
     return a}
   var i=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug===slug});if(i<0)return null;var p=PORTFOLIO_PROJECTS[i];
@@ -64,7 +64,7 @@ if(more)more.addEventListener('click',function(){showAll=true;render()});
 render();
 
 /* Destacados: vista inicial que mezcla diseño, contenido y video */
-var FEAT=['deshora','palabras-club-de-lectura','la-bella-epoca','branding-volare-1','portada-cd-enemies-to-lovers','loom-cherry-blur'];
+var FEAT=['deshora','palabras-club-de-lectura','dorth','branding-volare-1','portada-cd-enemies-to-lovers','loom-cherry-blur'];
 var fg=document.getElementById('featured-grid');
 if(fg){FEAT.forEach(function(s){var c=card(s,true);if(c)fg.append(c)})}
 
