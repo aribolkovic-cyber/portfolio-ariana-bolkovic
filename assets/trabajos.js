@@ -11,6 +11,7 @@ if(!PORTFOLIO_PROJECTS.some(function(p){return p.slug==='afiches'})){
 }
 var W={ // especialidades (para filtrar) y técnicas (etiqueta visible)
  'deshora':[[D,C,M],'Identidad visual · Packaging · Video con IA'],
+ 'dorth':[[D,M],'Identidad de artista · Álbum · Merch'],
  'branding-volare-1':[[D,M],'Identidad visual · Motion · Video'],
  'bioferia':[[D,C,M],'Campaña · Contenido para redes · Motion'],
  'la-bella-epoca':[[C,D],'Branding · Community management · Web'],
@@ -28,19 +29,20 @@ var W={ // especialidades (para filtrar) y técnicas (etiqueta visible)
  'carta-de-menu-velvet-wash':[[D],'Editorial']};
 /* principales primero; Asiento001, Valentino y Velvet Wash quedan al final */
 var ORDER=['deshora','branding-volare-1','la-bella-epoca','portada-cd-enemies-to-lovers','blur-heladeria','palabras-club-de-lectura','loom-cherry-blur',
-  'bioferia','redes-sociales','revista-asiento001-proyecto-experimental','valentino-pefume-personal-proyect','carta-de-menu-velvet-wash'];
-var LINKS={'bioferia':{href:'#bioferia',title:'BioFeria Red Viva',cover:'assets/cover-bioferia-2.webp'},
+  'dorth','bioferia','redes-sociales','revista-asiento001-proyecto-experimental','valentino-pefume-personal-proyect','carta-de-menu-velvet-wash'];
+var LINKS={'dorth':{href:'#dorth',title:'Dorth · Passage',cover:'assets/dr-cover.webp'},
+  'bioferia':{href:'#bioferia',title:'BioFeria Red Viva',cover:'assets/cover-bioferia-2.webp'},
   'la-bella-epoca':{href:'#la-bella-epoca',title:'La Bella Época',cover:'assets/cover-bella-2.webp'},
   'logotipos':{href:'#logotipos',title:'Selección de logotipos',cover:'assets/media-115.webp',open:'logos'},
   'afiches':{href:'#afiches',title:'Afiches y experimentación',cover:'assets/poster-under-construction.webp',open:'afiches'}};
-var INITIAL=8,showAll=false,current=D;
+var INITIAL=10,showAll=false,current=D;
 var grid=document.getElementById('portfolio-grid'),filters=document.querySelector('.portfolio-filters'),more=document.querySelector('.pf-more'),cnt=document.querySelector('.projects-live-count');
 // portadas que anticipan el contenido: vistas previas cortas, sin sonido, con imagen de respaldo
 var PREVIEW={'loom-cherry-blur':['assets/loom-360-preview.mp4','assets/loom-360-poster.jpg']};
 function card(slug,plain){var w=W[slug];
   if(LINKS[slug]){var L=LINKS[slug],a=document.createElement(L.open?'button':'a');if(L.open)a.type='button';else a.href=L.href;a.className='portfolio-card';
     a.innerHTML='<div class="portfolio-cover"><img loading="lazy" alt="'+L.title+'" src="'+(plain&&L.featCover||L.cover)+'"><span class="cover-arrow" aria-hidden="true"><span class="ico ico-ne" aria-hidden="true"></span></span></div><div class="portfolio-card-line"><h3>'+L.title+'</h3></div><p>'+w[1]+'</p>';
-    a.addEventListener('click',function(){var f=L.open==='logos'?window.abOpenLogos:window.abOpenAfiches;f&&f()});
+    a.addEventListener('click',function(){if(!L.open)return;var f=L.open==='logos'?window.abOpenLogos:window.abOpenAfiches;f&&f()});
     return a}
   var i=PORTFOLIO_PROJECTS.findIndex(function(p){return p.slug===slug});if(i<0)return null;var p=PORTFOLIO_PROJECTS[i];
   var v=slug==='branding-volare-1'?'assets/volare-teaser.mp4':p.coverVideo,cp=slug==='branding-volare-1'?'assets/volare-teaser.jpg':p.cover;
